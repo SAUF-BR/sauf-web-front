@@ -11,7 +11,7 @@ import {
 } from './components/NavegacaoAbas/NavegacaoAbas'
 
 import { VisaoGeral } from './abas/VisaoGeral/VisaoGeral'
-import { MercadoSalarios } from './abas/MercadoSalarios/MercadoSalarios'
+//import { MercadoSalarios } from './abas/MercadoSalarios/MercadoSalarios'
 import { CursosParecidos } from './abas/CursosParecidos/CursosParecidos'
 
 import styles from './index.module.scss'
@@ -64,13 +64,13 @@ export default function CursoDetalhe() {
             <VisaoGeral oferta={oferta} />
           )}
 
-          {abaAtiva === 'mercado-salarios' && (
+          {/* {abaAtiva === 'mercado-salarios' && (
             curso ? (
               <MercadoSalarios curso={curso} />
             ) : (
               <p>Dados do curso não disponíveis.</p>
             )
-          )}
+          )} */}
 
           {abaAtiva === 'cursos-parecidos' && (
             <CursosParecidos oferta={oferta} />

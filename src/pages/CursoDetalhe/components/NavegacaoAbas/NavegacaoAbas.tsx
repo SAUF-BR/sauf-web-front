@@ -11,7 +11,7 @@ interface NavegacaoAbasProps {
 
 const abas: { id: AbaCurso; titulo: string }[] = [
   { id: 'visao-geral', titulo: 'Visão geral' },
-  { id: 'mercado-salarios', titulo: 'Mercado e salários' },
+  //{ id: 'mercado-salarios', titulo: 'Mercado e salários' },
   { id: 'cursos-parecidos', titulo: 'Cursos parecidos' },
 ]
 
