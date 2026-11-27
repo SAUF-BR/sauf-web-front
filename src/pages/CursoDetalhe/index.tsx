@@ -1,43 +1,57 @@
 
 import { useState } from 'react'
 import { useParams } from 'react-router-dom'
-import { useCurso } from '../../features/cursos/hooks'
+
+import { useCurso, useOferta } from '../../features/cursos/hooks'
+
 import { CursoDetalheHeader } from './components/CursoDetalheHeader/CursoDetalheHeader'
 import {
   NavegacaoAbas,
   type AbaCurso,
 } from './components/NavegacaoAbas/NavegacaoAbas'
+
 import { VisaoGeral } from './abas/VisaoGeral/VisaoGeral'
 import { MercadoSalarios } from './abas/MercadoSalarios/MercadoSalarios'
 import { CursosParecidos } from './abas/CursosParecidos/CursosParecidos'
+
 import styles from './index.module.scss'
 
 export default function CursoDetalhe() {
-  const { cursoId } = useParams<{ cursoId: string }>()
+  const { ofertaId } = useParams<{ ofertaId: string }>()
+
   const [abaAtiva, setAbaAtiva] = useState<AbaCurso>('visao-geral')
 
-  const { data: curso, isLoading, isError } = useCurso(cursoId)
+  const {
+    data: oferta,
+    isLoading: carregandoOferta,
+    isError: erroOferta,
+  } = useOferta(ofertaId)
 
-  if (isLoading) {
+  // Mantido temporariamente para a aba Mercado e Salários.
+  const { data: curso } = useCurso(oferta?.curso.id)
+
+  if (carregandoOferta) {
     return (
       <main className={styles.page}>
-        <p>Carregando curso...</p>
+        <p>Carregando oferta...</p>
       </main>
     )
   }
 
-  if (isError || !curso) {
+  if (erroOferta || !oferta) {
     return (
       <main className={styles.page}>
-        <h1>Curso não encontrado</h1>
-        <p>Não encontramos um curso com esse identificador.</p>
+        <h1>Oferta não encontrada</h1>
+        <p>
+          Não encontramos uma oferta com esse identificador.
+        </p>
       </main>
     )
   }
 
   return (
     <main className={styles.page}>
-      <CursoDetalheHeader curso={curso} />
+      <CursoDetalheHeader oferta={oferta} />
 
       <div className={styles.container}>
         <NavegacaoAbas
@@ -46,14 +60,20 @@ export default function CursoDetalhe() {
         />
 
         <section className={styles.conteudo}>
-          {abaAtiva === 'visao-geral' && <VisaoGeral curso={curso} />}
+          {abaAtiva === 'visao-geral' && (
+            <VisaoGeral oferta={oferta} />
+          )}
 
           {abaAtiva === 'mercado-salarios' && (
-            <MercadoSalarios curso={curso} />
+            curso ? (
+              <MercadoSalarios curso={curso} />
+            ) : (
+              <p>Dados do curso não disponíveis.</p>
+            )
           )}
 
           {abaAtiva === 'cursos-parecidos' && (
-            <CursosParecidos curso={curso} />
+            <CursosParecidos oferta={oferta} />
           )}
         </section>
       </div>

@@ -20,3 +20,17 @@
   display: flex;
   justify-content: space-between;
 }
+fieldset {
+  input[type='text'] {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #dce5df;
+    border-radius: 8px;
+    font-size: 14px;
+    outline: none;
+
+    &:focus {
+      border-color: #1f5e4b;
+    }
+  }
+}

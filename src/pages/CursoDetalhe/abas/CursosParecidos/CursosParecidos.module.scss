@@ -1,8 +1,11 @@
+
 @use '../../../../styles/variables' as *;
 
 .container {
   padding: $spacing-md $spacing-lg $spacing-lg;
   min-width: 0;
+  width: 100%;
+  box-sizing: border-box;
 }
 
 .cabecalho {
@@ -24,10 +27,16 @@
   }
 }
 
+// CARROSSEL
+
 .carrosselWrapper {
   position: relative;
+  width: 80%;
+  max-width: none;
   min-width: 0;
+  margin: 0 auto;
   padding: 0 36px;
+  box-sizing: border-box;
 }
 
 .carrossel {
@@ -39,37 +48,191 @@
 .listaCards {
   display: flex;
   align-items: stretch;
-  gap: $spacing-md;
+  justify-content: flex-start;
+  gap: 40px;
   width: 100%;
   transition: transform 400ms ease;
   will-change: transform;
 }
 
 .cardItem {
-  flex: 0 0 calc((100% - 32px) / 3);
+  display: flex;
+  flex: 0 0 calc((100% - 80px) / 3);
+  max-width: none;
   min-width: 0;
+  box-sizing: border-box;
+}
 
-  > * {
-    height: 100%;
+// CARD DO CURSO
+
+.cardCurso {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 354px;
+  overflow: hidden;
+
+  border: 1px solid $color-border-light;
+  border-radius: $radius-xl;
+  background-color: $color-surface;
+
+  transition: box-shadow 180ms ease;
+
+  &:hover {
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.07);
   }
 }
+
+.imagemCurso {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  height: 5.5rem;
+  flex-shrink: 0;
+  overflow: hidden;
+
+  background: $color-placeholder;
+
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  span {
+    font-size: 32px;
+  }
+}
+
+.cardConteudo {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  padding: $spacing-md;
+
+  h3 {
+    margin: 0 0 $spacing-sm;
+    color: $color-blue-primary;
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1.35;
+  }
+}
+
+.tagsCurso {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: $spacing-sm;
+  margin-bottom: $spacing-sm;
+
+  span {
+    padding: 5px 8px;
+    border-radius: $radius-sm;
+    background: #edf1f2;
+    color: #45636c;
+    font-size: 11px;
+    font-weight: 500;
+  }
+}
+
+.universidades {
+  margin: 0 0 $spacing-sm;
+  color: $color-text-secondary;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+
+  strong {
+    color: $color-blue-primary;
+    font-weight: 600;
+  }
+}
+
+.notaCorte {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+
+  padding-top: $spacing-sm;
+  margin-top: auto;
+  margin-bottom: $spacing-sm;
+
+  border-top: 1px solid $color-border-light;
+
+  span {
+    color: $color-text-secondary;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.2px;
+  }
+
+  strong {
+    color: $color-blue-primary;
+    font-size: 1rem;
+    font-weight: 600;
+  }
+}
+
+.botaoDetalhes {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  min-height: 38px;
+  padding: $spacing-sm $spacing-md;
+
+  border: none;
+  border-radius: $radius-md;
+
+  background: $color-blue-primary;
+  color: $color-white;
+
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+
+  transition: background-color 180ms ease;
+
+  &:hover {
+    background: $color-blue-secondary;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $color-green;
+    outline-offset: 3px;
+  }
+}
+
+// SETAS
 
 .seta {
   position: absolute;
   top: 50%;
   z-index: 5;
+
   display: flex;
   align-items: center;
   justify-content: center;
+
   width: 32px;
   height: 32px;
   padding: 0;
-  border: 1px solid #dce5df;
+
+  border: 1px solid $color-border-light;
   border-radius: $radius-full;
+
   background: $color-surface;
   color: $color-blue-primary;
+
   cursor: pointer;
   transform: translateY(-50%);
+
   transition:
     background 180ms ease,
     color 180ms ease;
@@ -93,17 +256,12 @@
   right: 0;
 }
 
+// TABELA COMPARATIVA
+
 .comparacao {
   margin-top: $spacing-lg;
 
-  h2 {
-    margin: 0 0 $spacing-md;
-    color: $color-blue-primary;
-    font-family: $font-serif;
-    font-size: 24px;
-    font-weight: 400;
-  }
-
+  h2,
   h3 {
     margin: 0 0 $spacing-md;
     color: $color-blue-primary;
@@ -116,23 +274,25 @@
 .tabelaContainer {
   width: 100%;
   overflow-x: auto;
-  border: 1px solid #e8e1d8;
+
+  border: 1px solid $color-border-light;
   border-radius: $radius-md;
 }
 
 .tabela {
   width: 100%;
   min-width: 620px;
+
   border-collapse: collapse;
   text-align: left;
   font-size: 12px;
 
   thead {
-    background: #f3f0ea;
+    background: $color-fundo-lateral;
 
     th {
       padding: 13px 12px;
-      color: #a3aaa5;
+      color: $color-text-secondary;
       font-size: 10px;
       font-weight: 600;
       text-transform: uppercase;
@@ -142,19 +302,19 @@
 
   tbody {
     tr:not(:last-child) {
-      border-bottom: 1px solid #eee8e0;
+      border-bottom: 1px solid $color-border-light;
     }
 
     td {
       padding: 13px 12px;
-      color: #64736c;
+      color: $color-text-secondary;
       vertical-align: middle;
     }
   }
 }
 
 .nomeCurso {
-  color: #34564b;
+  color: $color-blue-primary;
   font-weight: 600;
 }
 
@@ -162,19 +322,27 @@
   display: inline-block;
   margin-left: $spacing-sm;
   padding: 3px 6px;
+
   border-radius: $radius-sm;
   background: $color-green-soft;
   color: #356450;
+
   font-size: 10px;
 }
 
 .vazio {
   padding: $spacing-lg 0;
-  color: #7c8982;
+  color: $color-text-secondary;
   font-size: 14px;
 }
 
+// RESPONSIVIDADE
+
 @media (max-width: 900px) {
+  .listaCards {
+    gap: 16px;
+  }
+
   .cardItem {
     flex-basis: calc((100% - 16px) / 2);
   }
@@ -189,12 +357,21 @@
     padding: 0 30px;
   }
 
+  .listaCards {
+    gap: 16px;
+  }
+
   .cardItem {
     flex-basis: 100%;
   }
 
+  .cardCurso {
+    height: 354px;
+  }
+
   .cabecalho h2,
-  .comparacao h2 {
+  .comparacao h2,
+  .comparacao h3 {
     font-size: 22px;
   }
 
@@ -202,10 +379,22 @@
     width: 28px;
     height: 28px;
   }
+
+  .cardConteudo {
+    padding: 14px;
+  }
 }
+
+// ACESSIBILIDADE
 
 @media (prefers-reduced-motion: reduce) {
   .listaCards {
+    transition: none;
+  }
+
+  .cardCurso,
+  .botaoDetalhes,
+  .seta {
     transition: none;
   }
 }

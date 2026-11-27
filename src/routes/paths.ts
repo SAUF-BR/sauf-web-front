@@ -1,3 +1,4 @@
+
 /**
  * Caminhos das rotas da aplicação. Use sempre estas constantes em links e
  * redirecionamentos, em vez de escrever a URL solta no componente.
@@ -10,7 +11,7 @@ export const ROTAS = {
   cursos: '/cursos',
   // TODO: apontar para a busca geral (cursos, universidades e formas de ingresso) quando existir
   busca: (termo: string) => `/cursos?${new URLSearchParams({ busca: termo })}`,
-  cursoDetalhe: (cursoId: string) => `/cursos/${cursoId}`,
+  cursoDetalhe: (ofertaId: string) => `/cursos/${ofertaId}`,
   universidades: '/universidades',
   universidadeDetalhe: (universidadeId: string) => `/universidades/${universidadeId}`,
   formasDeIngresso: '/formas-de-ingresso',

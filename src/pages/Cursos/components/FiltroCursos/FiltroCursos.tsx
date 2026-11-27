@@ -1,8 +1,10 @@
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+
 import { ROTULO_GRAU, ROTULO_MODALIDADE } from '../../../../features/cursos/utils'
 import type { GrauAcademico, Modalidade } from '../../../../features/cursos/types'
 import { useAreas } from '../../../../features/cursos/hooks'
+
 import { GrupoFiltro } from '../GrupoFiltro/GrupoFiltro'
 import styles from './FiltroCursos.module.scss'
 import { SliderFaixa } from '../SliderFaixa/SliderFaixa'
@@ -11,6 +13,7 @@ import type { FiltrosCursosParams } from '../../../../features/cursos/api'
 
 interface FiltrosCursosProps {
   onAplicar: (filtros: FiltrosCursosParams) => void
+  filtrosIniciais?: FiltrosCursosParams
 }
 
 const opcoesModalidade = Object.entries(ROTULO_MODALIDADE).map(
@@ -33,8 +36,13 @@ const opcoesDuracao = [
   { valor: '12', rotulo: 'Até 12 semestres' },
 ]
 
-export function FiltrosCursos({ onAplicar }: FiltrosCursosProps) {
+export function FiltrosCursos({
+  onAplicar,
+  filtrosIniciais = {},
+}: FiltrosCursosProps) {
   const { data: areas, isLoading } = useAreas()
+
+  const [busca, setBusca] = useState(filtrosIniciais.busca ?? '')
 
   const [area, setArea] = useState<string[]>([])
   const [modalidade, setModalidade] = useState<string[]>([])
@@ -42,7 +50,13 @@ export function FiltrosCursos({ onAplicar }: FiltrosCursosProps) {
   const [duracao, setDuracao] = useState<string[]>([])
   const [notaCorte, setNotaCorte] = useState(720)
 
+  // Atualiza a busca quando o parâmetro da URL mudar
+  useEffect(() => {
+    setBusca(filtrosIniciais.busca ?? '')
+  }, [filtrosIniciais.busca])
+
   function limparFiltros() {
+    setBusca('')
     setArea([])
     setModalidade([])
     setGrau([])
@@ -56,6 +70,7 @@ export function FiltrosCursos({ onAplicar }: FiltrosCursosProps) {
     event.preventDefault()
 
     onAplicar({
+      busca: busca.trim() || undefined,
       area: area[0],
       modalidade: modalidade[0],
       grau: grau[0],
@@ -69,6 +84,7 @@ export function FiltrosCursos({ onAplicar }: FiltrosCursosProps) {
       <form onSubmit={aplicarFiltros}>
         <div className={styles.filtroCabecalho}>
           <h2>Filtro</h2>
+
           <button
             type="button"
             className={styles.botaoLimpar}
@@ -77,6 +93,17 @@ export function FiltrosCursos({ onAplicar }: FiltrosCursosProps) {
             Limpar filtro
           </button>
         </div>
+
+        <fieldset>
+          <legend>Buscar curso</legend>
+
+          <input
+            type="text"
+            value={busca}
+            onChange={(event) => setBusca(event.target.value)}
+            placeholder="Ex.: Farmácia"
+          />
+        </fieldset>
 
         <GrupoFiltro
           nome="area"
@@ -115,7 +142,7 @@ export function FiltrosCursos({ onAplicar }: FiltrosCursosProps) {
 
           <SliderFaixa
             min={0}
-            max={720}
+            max={1000}
             valor={notaCorte}
             onChange={setNotaCorte}
           />

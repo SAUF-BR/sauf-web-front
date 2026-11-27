@@ -1,82 +1,110 @@
-import { Link } from 'react-router-dom'
+
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { ChevronRight } from 'lucide-react'
 
 import { Card } from '../../../../components/ui/Card/Card'
 import { Imagem } from '../../../../components/ui/Imagem/Imagem'
 import { Tag } from '../../../../components/ui/Tag/Tag'
 import { BotaoFavorito } from '../../../../features/favoritos/components/BotaoFavorito/BotaoFavorito'
+
 import {
   useAlternarCursoFavorito,
   useCursosFavoritosIds,
 } from '../../../../features/favoritos/hooks'
 
+import { useUsuarioAtual } from '../../../../features/auth/hooks'
+
 import { ROTAS } from '../../../../routes/paths'
-import type { Curso } from '../../../../features/cursos/types'
+import type { Oferta } from '../../../../features/cursos/types'
 import {
-  formatarDuracao,
   ROTULO_MODALIDADE,
+  ROTULO_GRAU,
 } from '../../../../features/cursos/utils'
 
 import styles from './CursoListCard.module.scss'
 
 type CursoListCardProps = {
-  curso: Curso
+  oferta: Oferta
 }
 
-export function CursoListCard({
-  curso,
-}: CursoListCardProps) {
-  const { data: favoritosIds } = useCursosFavoritosIds()
-  const alternarFavorito = useAlternarCursoFavorito()
+export function CursoListCard({ oferta }: CursoListCardProps) {
+  const navigate = useNavigate()
+  const location = useLocation()
 
-  const ativo = favoritosIds?.has(curso.id) ?? false
+  const { data: usuario, isLoading: carregandoUsuario } = useUsuarioAtual()
+  const logado = Boolean(usuario)
+
+  const { data: favoritosIds } = useCursosFavoritosIds({
+    enabled: logado,
+  })
+
+  const alternarFavorito = useAlternarCursoFavorito()
+  const ativo = favoritosIds?.has(oferta.id) ?? false
 
   function handleAlternarFavorito() {
+    if (carregandoUsuario) return
+
+    if (!logado) {
+      navigate(ROTAS.login, {
+        state: { de: location },
+      })
+      return
+    }
+
     alternarFavorito.mutate({
-      cursoId: curso.id,
+      cursoId: oferta.id,
       favoritar: !ativo,
     })
   }
+
+  const duracao =
+    oferta.duracaoSemestres !== null
+      ? `${oferta.duracaoSemestres} semestres`
+      : oferta.duracaoTexto?.trim() || null
 
   return (
     <Card className={styles.card}>
       <div className={styles.imagemContainer}>
         <Imagem
-          src={curso.imagemUrl}
-          alt={`Foto do curso de ${curso.nome}`}
+          src={null}
+          alt={`Curso de ${oferta.curso.nome}`}
           className={styles.imagem}
         />
 
         <BotaoFavorito
           ativo={ativo}
-          nomeItem={curso.nome}
+          nomeItem={`${oferta.curso.nome} - ${oferta.universidade.sigla}`}
           onAlternar={handleAlternarFavorito}
-          disabled={alternarFavorito.isPending}
+          disabled={carregandoUsuario || alternarFavorito.isPending}
           className={styles.favorito}
         />
       </div>
 
       <div className={styles.corpo}>
-        <h3 className={styles.nome}>{curso.nome}</h3>
+        <h3 className={styles.nome}>{oferta.curso.nome}</h3>
+
+        <p className={styles.ofertas}>
+          {oferta.universidade.nome}
+        </p>
 
         <div className={styles.tags}>
-          {(curso.modalidades ?? []).map((modalidade) => (
-            <Tag key={modalidade}>
-              {ROTULO_MODALIDADE[modalidade]}
+          {oferta.modalidade && (
+            <Tag>{ROTULO_MODALIDADE[oferta.modalidade]}</Tag>
+          )}
+
+          {oferta.opcoes.map((opcao, index) => (
+            <Tag key={`${opcao.grau}-${opcao.turno}-${index}`}>
+              {ROTULO_GRAU[opcao.grau]}
+              {opcao.turno ? ` - ${opcao.turno}` : ''}
             </Tag>
           ))}
 
-          <Tag>
-            {formatarDuracao(
-              curso.duracaoSemestresMin,
-              curso.duracaoSemestresMax,
-            )}
-          </Tag>
+          {duracao && (
+            <div className={styles.duracao}>
+              <Tag>{duracao}</Tag>
+            </div>
+          )}
         </div>
-
-        <p className={styles.ofertas}>
-          {curso.totalUniversidades ?? 0} universidades ofertam este curso
-        </p>
 
         <div className={styles.rodape}>
           <div>
@@ -85,12 +113,12 @@ export function CursoListCard({
             </span>
 
             <span className={styles.destaqueValor}>
-              {curso.notaCorteSisu ?? '—'}
+              {oferta.notaCorteSisu ?? '—'}
             </span>
           </div>
 
           <Link
-            to={ROTAS.cursoDetalhe(curso.id)}
+            to={ROTAS.cursoDetalhe(oferta.id)}
             className={styles.link}
           >
             Ver detalhes

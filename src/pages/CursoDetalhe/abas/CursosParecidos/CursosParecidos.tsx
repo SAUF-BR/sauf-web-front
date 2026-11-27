@@ -1,31 +1,39 @@
+
 import { useEffect, useMemo, useRef, useState } from 'react'
+import { Link } from 'react-router-dom'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 
-import type { Curso } from '../../../../features/cursos/types'
-import {
-  cursosListagemMock,
-  detalhesCursoMock,
-} from '../../../../features/cursos/mocks'
+import type { Oferta } from '../../../../features/cursos/types'
+import { useCursosRelacionados } from '../../../../features/cursos/hooks'
+
 import {
   formatarDuracao,
-  obterCursosParecidos,
-  obterAreaPrincipal,
+  ROTULO_MODALIDADE,
 } from '../../../../features/cursos/utils'
-import { CursoListCard } from '../../../Cursos/components/CursoListCard/CursoListCard'
-import styles from './CursosParecidos.module.scss'
+
 import { formatarNumero } from '../../../../lib/utils/formatadores'
+import { ROTAS } from '../../../../routes/paths'
+
+import styles from './CursosParecidos.module.scss'
 
 type CursosParecidosProps = {
-  curso: Curso
+  oferta: Oferta
 }
 
-export function CursosParecidos({ curso }: CursosParecidosProps) {
-  const cursosParecidos = useMemo(
-    () => obterCursosParecidos(curso, cursosListagemMock),
-    [curso],
-  )
+export function CursosParecidos({ oferta }: CursosParecidosProps) {
+  const {
+    data,
+    isLoading,
+    isError,
+  } = useCursosRelacionados(oferta.curso.nome)
 
-  const cursosComparacao = [curso, ...cursosParecidos]
+  const cursoAtual = data?.cursoAtual
+  const cursosParecidos = data?.cursos ?? []
+
+  const cursosComparacao = useMemo(
+    () => cursoAtual ? [cursoAtual, ...cursosParecidos] : [],
+    [cursoAtual, cursosParecidos],
+  )
 
   const [indiceAtual, setIndiceAtual] = useState(0)
   const [passo, setPasso] = useState(0)
@@ -34,11 +42,11 @@ export function CursosParecidos({ curso }: CursosParecidosProps) {
   const listaRef = useRef<HTMLDivElement>(null)
 
   const quantidadeVisivel = 3
+
   const maxIndice = Math.max(
     0,
     cursosParecidos.length - quantidadeVisivel,
   )
-
 
   useEffect(() => {
     const carrossel = carrosselRef.current
@@ -69,7 +77,7 @@ export function CursosParecidos({ curso }: CursosParecidosProps) {
 
   useEffect(() => {
     setIndiceAtual(0)
-  }, [curso.id])
+  }, [oferta.id])
 
   useEffect(() => {
     if (maxIndice === 0 || passo === 0) return
@@ -95,14 +103,36 @@ export function CursosParecidos({ curso }: CursosParecidosProps) {
     )
   }
 
+  function obterLinkCurso(nome: string) {
+    return `${ROTAS.cursos}?busca=${encodeURIComponent(nome)}`
+  }
+
+  if (isLoading) {
+    return (
+      <section className={styles.container}>
+        <p>Buscando cursos relacionados...</p>
+      </section>
+    )
+  }
+
+  if (isError || !data) {
+    return (
+      <section className={styles.container}>
+        <p className={styles.vazio}>
+          Não foi possível carregar os cursos relacionados.
+        </p>
+      </section>
+    )
+  }
+
   return (
     <section className={styles.container}>
       <div className={styles.cabecalho}>
         <div>
-          <h2>Cursos parecidos com {curso.nome}</h2>
+          <h2>Cursos parecidos com {oferta.curso.nome}</h2>
+
           <p>
-            Compare cursos da mesma área de conhecimento e veja as principais
-            diferenças entre eles.
+            Cursos pertencentes à mesma área de conhecimento.
           </p>
         </div>
       </div>
@@ -120,7 +150,10 @@ export function CursosParecidos({ curso }: CursosParecidosProps) {
               <ChevronLeft size={20} />
             </button>
 
-            <div className={styles.carrossel} ref={carrosselRef}>
+            <div
+              className={styles.carrossel}
+              ref={carrosselRef}
+            >
               <div
                 className={styles.listaCards}
                 ref={listaRef}
@@ -134,7 +167,61 @@ export function CursosParecidos({ curso }: CursosParecidosProps) {
                     data-card-curso
                     key={cursoParecido.id}
                   >
-                    <CursoListCard curso={cursoParecido} />
+                    <div className={styles.cardCurso}>
+                      <div className={styles.imagemCurso}>
+                        {cursoParecido.imagemUrl ? (
+                          <img
+                            src={cursoParecido.imagemUrl}
+                            alt={`Imagem do curso ${cursoParecido.nome}`}
+                          />
+                        ) : (
+                          <span>🎓</span>
+                        )}
+                      </div>
+
+                      <div className={styles.cardConteudo}>
+                        <h3>{cursoParecido.nome}</h3>
+
+                        <div className={styles.tagsCurso}>
+                          {cursoParecido.modalidades.map((modalidade) => (
+                            <span key={modalidade}>
+                              {ROTULO_MODALIDADE[modalidade]}
+                            </span>
+                          ))}
+
+                          <span>
+                            {formatarDuracao(
+                              cursoParecido.duracaoSemestresMin,
+                              cursoParecido.duracaoSemestresMax,
+                            )}
+                          </span>
+                        </div>
+
+                        <p className={styles.universidades}>
+                          <strong>
+                            {cursoParecido.totalUniversidades} universidades
+                          </strong>{' '}
+                          ofertam esse curso
+                        </p>
+
+                        <div className={styles.notaCorte}>
+                          <span>NOTA DE CORTE SISU</span>
+
+                          <strong>
+                            {cursoParecido.notaCorteSisu !== null
+                              ? formatarNumero(cursoParecido.notaCorteSisu)
+                              : 'Não disponível'}
+                          </strong>
+                        </div>
+
+                        <Link
+                          to={obterLinkCurso(cursoParecido.nome)}
+                          className={styles.botaoDetalhes}
+                        >
+                          Ver cursos
+                        </Link>
+                      </div>
+                    </div>
                   </article>
                 ))}
               </div>
@@ -161,7 +248,7 @@ export function CursosParecidos({ curso }: CursosParecidosProps) {
                     <th>Curso</th>
                     <th>Duração</th>
                     <th>Corte SISU</th>
-                    <th>Atuação principal</th>
+                    <th>Área de conhecimento</th>
                   </tr>
                 </thead>
 
@@ -173,9 +260,10 @@ export function CursosParecidos({ curso }: CursosParecidosProps) {
                           {cursoComparado.nome}
                         </span>
 
-                        {cursoComparado.id === curso.id && (
-                          <span className={styles.atual}>Atual</span>
-                        )}
+                        {cursoAtual &&
+                          cursoComparado.id === cursoAtual.id && (
+                            <span className={styles.atual}>Atual</span>
+                          )}
                       </td>
 
                       <td>
@@ -191,9 +279,7 @@ export function CursosParecidos({ curso }: CursosParecidosProps) {
                           : '—'}
                       </td>
 
-                      <td>
-                        {obterAreaPrincipal(cursoComparado.id, detalhesCursoMock)}
-                      </td>
+                      <td>{cursoComparado.area}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -203,7 +289,7 @@ export function CursosParecidos({ curso }: CursosParecidosProps) {
         </>
       ) : (
         <p className={styles.vazio}>
-          Ainda não há cursos parecidos disponíveis para comparação.
+          Não encontramos outros cursos da mesma área para comparação.
         </p>
       )}
     </section>

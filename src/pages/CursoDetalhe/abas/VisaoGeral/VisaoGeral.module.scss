@@ -24,10 +24,14 @@
     line-height: 1.2;
   }
 
-  p {
-    margin: 0;
-    color: $color-text-muted;
-    line-height: 1.8;
+    p {
+    text-align: justify;
+    line-height: 1.7;
+    margin-bottom: 12px;
+  }
+
+  p:last-child {
+    margin-bottom: 0;
   }
 }
 
@@ -330,5 +334,99 @@
 
   &:hover {
     background: #204b3e;
+  }
+}
+
+.cardInstituicao {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 24px;
+
+  background-color: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.instituicaoPrincipal {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  width: 100%;
+}
+
+.logoInstituicao {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  width: 110px;
+  height: 110px;
+
+  color: #1f5e4b;
+  background-color: #eaf3ef;
+  border-radius: 12px;
+
+  svg {
+    width: 58px;
+    height: 58px;
+  }
+}
+
+.instituicaoInformacoes {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  min-width: 0;
+
+  p {
+    margin: 0;
+    color: #555;
+    font-size: 0.95rem;
+  }
+}
+
+.nomeInstituicao {
+  color: #1f5e4b;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.statusInstituicao {
+  align-self: flex-start;
+  margin: 0;
+  padding: 8px 18px;
+
+  color: #1f5e4b;
+  background-color: #eaf3ef;
+  border-radius: 20px;
+
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+@media (max-width: 480px) {
+  .instituicaoPrincipal {
+    gap: 12px;
+  }
+
+  .logoInstituicao {
+    width: 68px;
+    height: 68px;
+
+    svg {
+      width: 36px;
+      height: 36px;
+    }
+  }
+
+  .nomeInstituicao {
+    font-size: 0.9rem;
   }
 }

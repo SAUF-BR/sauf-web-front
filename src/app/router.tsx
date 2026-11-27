@@ -65,7 +65,7 @@ const router = createBrowserRouter(
         <Route path={ROTAS.inicio} element={<Home />} />
 
         <Route path={ROTAS.cursos} element={<Cursos />} />
-        <Route path={ROTAS.cursoDetalhe(':cursoId')} element={<CursoDetalhe />} />
+        <Route path={ROTAS.cursoDetalhe(':ofertaId')} element={<CursoDetalhe />} />
 
         <Route path={ROTAS.universidades} element={<Universidades />} />
         <Route

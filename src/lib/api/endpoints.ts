@@ -33,7 +33,8 @@ export const endpoints = {
   },
   favoritos: {
     cursos: '/favoritos/cursos',
-    curso: (cursoId: string) => `/favoritos/cursos/${cursoId}`,
+    cursosIds: '/favoritos/cursos/ids',
+    curso: (ofertaId: string) => `/favoritos/cursos/${ofertaId}`,
     universidades: '/favoritos/universidades',
     universidadesIds: '/favoritos/universidades/ids',
     universidade: (universidadeId: string) => `/favoritos/universidades/${universidadeId}`,
@@ -67,5 +68,9 @@ export const endpoints = {
     planos: '/assinatura/planos',
     cancelar: '/assinatura/cancelar',
     reativar: '/assinatura/reativar',
+  },
+    ofertas: {
+    list: '/ofertas',
+    detalhe: (id: string) => `/ofertas/${id}`,
   },
 } as const

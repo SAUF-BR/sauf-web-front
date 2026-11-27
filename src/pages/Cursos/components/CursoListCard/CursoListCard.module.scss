@@ -1,3 +1,4 @@
+
 @use '../../../../styles/variables' as *;
 
 .card {
@@ -9,12 +10,12 @@
 
 .imagemContainer {
   position: relative;
-  height: 7.4rem; 
+  height: 12rem;
   overflow: hidden;
 }
 
 .corpo {
-  padding: $spacing-md; 
+  padding: $spacing-md;
 }
 
 .imagem {
@@ -40,8 +41,15 @@
 
 .tags {
   display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
   gap: $spacing-sm;
   margin-bottom: $spacing-sm;
+}
+
+.duracao {
+  flex-basis: 100%;
+  width: fit-content;
 }
 
 .ofertas {

@@ -5,6 +5,10 @@
   min-width: 0;
   padding: 28px 36px $spacing-xl;
   background: $color-surface;
+  p {
+    text-align: justify;
+    text-justify: inter-word;
+  }
 }
 
 .identificacao {
@@ -30,11 +34,13 @@
 }
 
 .descricao {
-  max-width: 760px;
+  width: 100%;
+  max-width: none;
   margin: 0;
   color: #64736c;
   font-size: 14px;
   line-height: 1.7;
+  text-align: justify;
 }
 
 .indicadores {
@@ -80,6 +86,7 @@
     font-size: 24px;
     font-weight: 400;
   }
+  
 }
 
 .requisitos {
@@ -117,10 +124,11 @@
 .etapas {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
+  row-gap: 20px;
 }
 
 .etapa {
-  min-width: 0;
+   min-width: 0;
   padding: 0 16px;
   border-right: 1px solid #eee8e0;
 
@@ -128,7 +136,16 @@
     padding-left: 0;
   }
 
+  &:nth-child(5) {
+    padding-left: 0;
+    padding-right: 16px;
+  }
+
   &:last-child {
+    padding-right: 16px;
+  }
+
+  &:last-child:nth-child(4n) {
     padding-right: 0;
     border-right: 0;
   }
@@ -147,6 +164,7 @@
     line-height: 1.6;
   }
 }
+
 
 .numero {
   color: #e4a91b;
