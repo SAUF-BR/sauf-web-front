@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { ArrowRight } from 'lucide-react'
+import { EstadoConsulta } from '../../components/ui/EstadoConsulta/EstadoConsulta'
 import { listarPreferencias, useUsuarioAtual } from '../../features/auth'
 import { useProximosPrazos } from '../../features/calendario'
 import { CursoCard, useCursosRecomendados, useTotalCursos } from '../../features/cursos'
@@ -22,10 +23,11 @@ export default function Home() {
   const { data: usuario } = useUsuarioAtual()
   const consultaPrazos = useProximosPrazos()
   const { data: totalCursos } = useTotalCursos()
-  const { data: cursosRecomendados } = useCursosRecomendados()
+  const consultaCursos = useCursosRecomendados()
   const { data: favoritosIds } = useCursosFavoritosIds({ enabled: !!usuario })
   const alternarFavorito = useAlternarCursoFavorito()
-  const { data: universidades } = useUniversidadesEmDestaque()
+  const consultaUniversidades = useUniversidadesEmDestaque()
+  const universidades = consultaUniversidades.data
 
   const preferencias = usuario ? listarPreferencias(usuario.preferencias) : []
 
@@ -67,31 +69,40 @@ export default function Home() {
             }
           />
 
-          <ul className={styles.gradeCursos}>
-            {cursosRecomendados?.map((curso) => {
-              const favorito = favoritosIds?.has(curso.id) ?? false
+          <EstadoConsulta
+            consultas={[consultaCursos]}
+            mensagemCarregando="Carregando cursos…"
+            tituloErro="Não foi possível carregar os cursos"
+            compacto
+          >
+            {([cursosRecomendados]) => (
+              <ul className={styles.gradeCursos}>
+                {cursosRecomendados.map((curso) => {
+                  const favorito = favoritosIds?.has(curso.id) ?? false
 
-              return (
-                <li key={curso.id}>
-                  <CursoCard
-                    curso={curso}
-                    acao={
-                      usuario && (
-                        <BotaoFavorito
-                          ativo={favorito}
-                          nomeItem={curso.nome}
-                          disabled={alternarFavorito.isPending}
-                          onAlternar={() =>
-                            alternarFavorito.mutate({ cursoId: curso.id, favoritar: !favorito })
-                          }
-                        />
-                      )
-                    }
-                  />
-                </li>
-              )
-            })}
-          </ul>
+                  return (
+                    <li key={curso.id}>
+                      <CursoCard
+                        curso={curso}
+                        acao={
+                          usuario && (
+                            <BotaoFavorito
+                              ativo={favorito}
+                              nomeItem={curso.nome}
+                              disabled={alternarFavorito.isPending}
+                              onAlternar={() =>
+                                alternarFavorito.mutate({ cursoId: curso.id, favoritar: !favorito })
+                              }
+                            />
+                          )
+                        }
+                      />
+                    </li>
+                  )
+                })}
+              </ul>
+            )}
+          </EstadoConsulta>
         </section>
 
         <section aria-labelledby="secao-universidades">
@@ -107,13 +118,22 @@ export default function Home() {
             }
           />
 
-          <ul className={styles.gradeUniversidades}>
-            {universidades?.content.map((universidade) => (
-              <li key={universidade.id}>
-                <UniversidadeCard universidade={universidade} />
-              </li>
-            ))}
-          </ul>
+          <EstadoConsulta
+            consultas={[consultaUniversidades]}
+            mensagemCarregando="Carregando instituições…"
+            tituloErro="Não foi possível carregar as instituições"
+            compacto
+          >
+            {([destaques]) => (
+              <ul className={styles.gradeUniversidades}>
+                {destaques.content.map((universidade) => (
+                  <li key={universidade.id}>
+                    <UniversidadeCard universidade={universidade} />
+                  </li>
+                ))}
+              </ul>
+            )}
+          </EstadoConsulta>
         </section>
       </div>
     </main>

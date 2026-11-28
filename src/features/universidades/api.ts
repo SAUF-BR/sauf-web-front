@@ -1,8 +1,6 @@
 import { apiClient } from '../../lib/api/client'
 import { endpoints } from '../../lib/api/endpoints'
-import { simularRequisicao } from '../../lib/api/mock'
 import type { Paginado } from '../../types'
-import { universidadesDestaqueMock } from './mocks'
 import type {
   ContagensUniversidades,
   FiltrosUniversidadesApi,
@@ -13,11 +11,15 @@ import type {
 
 export const Tamanho_pagina_universidades = 12
 
+export const Total_universidades_destaque = 4
+
+// A base tem só as universidades acompanhadas pelo SAUF, então as primeiras da listagem
+// (ordem por nome) servem de destaque; totalElements alimenta o "Ver as N"
 export async function getUniversidadesEmDestaque(): Promise<Paginado<Universidade>> {
-  // TODO: trocar pelo endpoint real quando o contrato com a API estiver definido
-  // const { data } = await apiClient.get<Paginado<Universidade>>(endpoints.universidades.destaques)
-  // return data
-  return simularRequisicao(universidadesDestaqueMock)
+  const { data } = await apiClient.get<Paginado<UniversidadeListagemApi>>(endpoints.universidades.list, {
+    params: { page: 0, size: Total_universidades_destaque },
+  })
+  return data
 }
 
 // Tira os campos vazios. Assim, filtros equivalentes viram a mesma chave de cache

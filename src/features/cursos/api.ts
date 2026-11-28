@@ -54,26 +54,35 @@ export async function getCursosListagem(
     },
   )
 
+  return { ...data, content: data.content.map(paraCurso) }
+}
+
+function paraCurso(item: CursoApi): Curso {
   return {
-    ...data,
-    content: data.content.map((item) => ({
-      id: item.id,
-      nome: item.nome,
-      area: item.area?.nome ?? 'Não informada',
-      graus: item.graus as Curso['graus'],
-      modalidades: item.modalidades as Curso['modalidades'],
-      duracaoSemestresMin: item.duracaoSemestresMin,
-      duracaoSemestresMax: item.duracaoSemestresMax,
-      imagemUrl: item.imagemUrl,
-      notaCorteSisu: item.notaCorteSisuMedia,
-      totalUniversidades: item.totalUniversidades,
-    })),
+    id: item.id,
+    nome: item.nome,
+    area: item.area?.nome ?? 'Não informada',
+    graus: item.graus as Curso['graus'],
+    modalidades: item.modalidades as Curso['modalidades'],
+    duracaoSemestresMin: item.duracaoSemestresMin,
+    duracaoSemestresMax: item.duracaoSemestresMax,
+    imagemUrl: item.imagemUrl,
+    notaCorteSisu: item.notaCorteSisuMedia,
+    totalUniversidades: item.totalUniversidades,
   }
 }
 
 // Mantemos as outras funções existentes até integrarmos suas respectivas telas.
+export const Total_cursos_destaque = 3
+
+// TODO: a API ainda não tem critério de destaque nem recomendação por preferências;
+// por enquanto são os primeiros cursos da listagem (ordem por nome)
 export async function getCursosRecomendados(): Promise<Curso[]> {
-  throw new Error('Integração de cursos recomendados ainda não implementada.')
+  const { data } = await apiClient.get<Pagina<CursoApi>>(endpoints.cursos.list, {
+    params: { page: 0, size: Total_cursos_destaque },
+  })
+
+  return data.content.map(paraCurso)
 }
 
 export async function getTotalCursos(): Promise<number> {
