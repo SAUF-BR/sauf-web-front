@@ -35,26 +35,3 @@
   max-width: 34rem;
   margin-top: $spacing-xl;
 }
-
-.populares {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: $spacing-sm;
-  margin-top: $spacing-md;
-  font-size: 0.875rem;
-  color: $color-text-secondary;
-}
-
-.popularesLista {
-  display: flex;
-  flex-wrap: wrap;
-  gap: $spacing-xs $spacing-md;
-}
-
-.popularLink {
-  @include text-link;
-  font-weight: 500;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}

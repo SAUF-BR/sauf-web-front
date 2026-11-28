@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import { ArrowRight } from 'lucide-react'
 import { EstadoConsulta } from '../../components/ui/EstadoConsulta/EstadoConsulta'
-import { listarPreferencias, useUsuarioAtual } from '../../features/auth'
+import { useUsuarioAtual } from '../../features/auth'
 import { useProximosPrazos } from '../../features/calendario'
 import { CursoCard, useCursosRecomendados, useTotalCursos } from '../../features/cursos'
 import {
@@ -16,7 +16,7 @@ import { AtalhosRapidos } from './components/AtalhosRapidos/AtalhosRapidos'
 import { CabecalhoSecao } from './components/CabecalhoSecao/CabecalhoSecao'
 import { HeroBusca } from './components/HeroBusca/HeroBusca'
 import { PainelPrazos } from './components/PainelPrazos/PainelPrazos'
-import { BUSCAS_POPULARES, montarAtalhos } from './conteudo'
+import { montarAtalhos } from './conteudo'
 import styles from './index.module.scss'
 
 export default function Home() {
@@ -29,16 +29,11 @@ export default function Home() {
   const consultaUniversidades = useUniversidadesEmDestaque()
   const universidades = consultaUniversidades.data
 
-  const preferencias = usuario ? listarPreferencias(usuario.preferencias) : []
-
   return (
     <main>
       <section className={styles.hero} aria-label="Busca">
         <div className={styles.heroConteudo}>
-          <HeroBusca
-            primeiroNome={usuario ? obterPrimeiroNome(usuario.nome) : undefined}
-            buscasPopulares={BUSCAS_POPULARES}
-          />
+          <HeroBusca primeiroNome={usuario ? obterPrimeiroNome(usuario.nome) : undefined} />
           <PainelPrazos
             prazos={consultaPrazos.data}
             carregando={consultaPrazos.isPending}
@@ -53,21 +48,8 @@ export default function Home() {
         <AtalhosRapidos atalhos={montarAtalhos({ totalCursos })} />
 
         <section aria-labelledby="secao-cursos">
-          <CabecalhoSecao
-            id="secao-cursos"
-            titulo={usuario ? 'Continue de onde parou' : 'Cursos em destaque'}
-            subtitulo={
-              preferencias.length > 0 &&
-              `Baseado nas suas preferências: ${preferencias.join(' · ')}`
-            }
-            acao={
-              usuario && (
-                <Link to={ROTAS.perfil} className={styles.linkSecao}>
-                  Editar preferências
-                </Link>
-              )
-            }
-          />
+          {/* Igual para todos até a conta ter preferências de curso */}
+          <CabecalhoSecao id="secao-cursos" titulo="Cursos em destaque" />
 
           <EstadoConsulta
             consultas={[consultaCursos]}

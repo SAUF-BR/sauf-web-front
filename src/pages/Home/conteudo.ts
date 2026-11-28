@@ -13,9 +13,6 @@ import { ROTAS } from '../../routes/paths'
 // Conteúdo editorial da Home (textos e atalhos). Dados vindos da API ficam nos
 // hooks das features, não aqui.
 
-// TODO: avaliar se as buscas populares virão da API (ex.: termos mais buscados)
-export const BUSCAS_POPULARES = ['Medicina', 'Nota de corte SISU', 'EaD em Pedagogia']
-
 export type VarianteAtalho = 'amarelo' | 'verde' | 'azul' | 'neutro'
 
 export type Atalho = {
