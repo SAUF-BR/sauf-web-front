@@ -11,10 +11,12 @@ import type {
 } from './types'
 
 // A API devolve o caminho da foto ("/api/v1/me/foto?v=…"); a <img> precisa do
-// endereço completo, que fica no mesmo servidor da VITE_API_URL
+// endereço completo, que fica no mesmo servidor da VITE_API_URL. A VITE_API_URL pode ser
+// relativa ("/api/v1", quando a Vercel repassa /api para a API), por isso a base é
+// resolvida contra a origem da página
 function completarFotoUrl(usuario: UsuarioAtual): UsuarioAtual {
   if (!usuario.fotoUrl) return usuario
-  const base = import.meta.env.VITE_API_URL ?? window.location.origin
+  const base = new URL(import.meta.env.VITE_API_URL ?? '/', window.location.origin)
 
   return { ...usuario, fotoUrl: new URL(usuario.fotoUrl, base).toString() }
 }
