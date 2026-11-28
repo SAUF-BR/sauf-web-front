@@ -75,14 +75,13 @@ function paraCurso(item: CursoApi): Curso {
 // Mantemos as outras funções existentes até integrarmos suas respectivas telas.
 export const Total_cursos_destaque = 3
 
-// TODO: a API ainda não tem critério de destaque nem recomendação por preferências;
-// por enquanto são os primeiros cursos da listagem (ordem por nome)
+// Os cursos oferecidos em mais universidades (D-111 da API); não é personalizado
 export async function getCursosRecomendados(): Promise<Curso[]> {
-  const { data } = await apiClient.get<Pagina<CursoApi>>(endpoints.cursos.list, {
-    params: { page: 0, size: Total_cursos_destaque },
+  const { data } = await apiClient.get<CursoApi[]>(endpoints.cursos.destaques, {
+    params: { limite: Total_cursos_destaque },
   })
 
-  return data.content.map(paraCurso)
+  return data.map(paraCurso)
 }
 
 export async function getTotalCursos(): Promise<number> {

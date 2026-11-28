@@ -1,14 +1,13 @@
-import { Link, useNavigate } from 'react-router-dom'
+import { useNavigate } from 'react-router-dom'
 import { BarraBusca } from '../../../../components/ui/BarraBusca/BarraBusca'
 import { ROTAS } from '../../../../routes/paths'
 import styles from './HeroBusca.module.scss'
 
 type HeroBuscaProps = {
   primeiroNome?: string
-  buscasPopulares: string[]
 }
 
-export function HeroBusca({ primeiroNome, buscasPopulares }: HeroBuscaProps) {
+export function HeroBusca({ primeiroNome }: HeroBuscaProps) {
   const navigate = useNavigate()
 
   function handleBuscar(termo: string) {
@@ -29,21 +28,6 @@ export function HeroBusca({ primeiroNome, buscasPopulares }: HeroBuscaProps) {
           placeholder="Busque um curso, universidade ou forma de ingresso"
           onBuscar={handleBuscar}
         />
-
-        {buscasPopulares.length > 0 && (
-          <div className={styles.populares}>
-            <span id="buscas-populares">Populares:</span>
-            <ul aria-labelledby="buscas-populares" className={styles.popularesLista}>
-              {buscasPopulares.map((termo) => (
-                <li key={termo}>
-                  <Link to={ROTAS.busca(termo)} className={styles.popularLink}>
-                    {termo}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-        )}
       </div>
     </div>
   )
