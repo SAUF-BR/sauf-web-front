@@ -27,7 +27,7 @@ export default function CursoDetalhe() {
   if (consulta.isPending && !naoEncontrado) {
     return (
       <main className={styles.estado} aria-busy="true">
-        <Carregando mensagem="Carregando curso…" />
+        <Carregando mensagem="Carregando curso…" atraso />
       </main>
     )
   }

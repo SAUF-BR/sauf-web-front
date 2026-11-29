@@ -1,13 +1,13 @@
 import {
   BuscaListagem,
   CabecalhoListagem,
+  EsqueletoGrade,
   GradeResultados,
   Listagem,
   ResultadoVazio,
   RodapeResultados,
   TotalDestaque,
 } from '../../components/layout/Listagem'
-import { Carregando } from '../../components/ui/Carregando/Carregando'
 import { EstadoErro } from '../../components/ui/EstadoErro/EstadoErro'
 import { formatarInteiro } from '../../lib/utils'
 import { CardCursoGrid } from './components/CardCursoGrid/CardCursoGrid'
@@ -19,7 +19,7 @@ export default function Cursos() {
 
   function renderizarResultados() {
     if (listagem.carregando) {
-      return <Carregando mensagem="Carregando cursos…" />
+      return <EsqueletoGrade rotulo="Carregando cursos…" />
     }
 
     if (listagem.erro) {

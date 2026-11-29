@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { AvisoErro } from '../../../components/ui/AvisoErro/AvisoErro'
-import { Carregando } from '../../../components/ui/Carregando/Carregando'
+import { EsqueletoLista } from '../../../components/ui/Esqueleto/Esqueleto'
 import { EstadoErro } from '../../../components/ui/EstadoErro/EstadoErro'
 import { Tag } from '../../../components/ui/Tag/Tag'
 import { obterNomeCurto, ROTULO_TIPO_UNIVERSIDADE } from '../../../features/universidades'
@@ -44,7 +44,7 @@ export function AbaUniversidades({
 }: AbaUniversidadesProps) {
   function renderizarLista() {
     if (carregando) {
-      return <Carregando mensagem="Carregando universidades favoritas…" compacto />
+      return <EsqueletoLista rotulo="Carregando universidades favoritas…" />
     }
 
     if (erro) {

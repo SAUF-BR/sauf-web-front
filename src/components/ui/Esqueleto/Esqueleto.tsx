@@ -42,3 +42,26 @@ export function AreaCarregando({ rotulo, children, className }: AreaCarregandoPr
 export function CartaoEsqueleto({ children, className }: { children: ReactNode; className?: string }) {
   return <div className={cn(styles.cartao, className)}>{children}</div>
 }
+
+type EsqueletoListaProps = {
+  rotulo: string
+  quantidade?: number
+}
+
+// Lista de itens (imagem, nome, detalhe e ação) enquanto carrega, ex.: favoritos
+export function EsqueletoLista({ rotulo, quantidade = 3 }: EsqueletoListaProps) {
+  return (
+    <AreaCarregando rotulo={rotulo} className={styles.lista}>
+      {Array.from({ length: quantidade }, (_, indice) => (
+        <CartaoEsqueleto key={indice} className={styles.item}>
+          <Esqueleto className={styles.itemImagem} />
+          <div className={styles.itemTextos}>
+            <Esqueleto largura="60%" altura="1rem" />
+            <Esqueleto largura="35%" altura="0.875rem" />
+          </div>
+          <Esqueleto className={styles.itemAcao} altura="2.5rem" />
+        </CartaoEsqueleto>
+      ))}
+    </AreaCarregando>
+  )
+}

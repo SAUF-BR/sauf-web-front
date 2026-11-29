@@ -1,6 +1,7 @@
 import {
   BuscaListagem,
   CabecalhoListagem,
+  EsqueletoGrade,
   GradeResultados,
   Listagem,
   ResultadoVazio,
@@ -8,7 +9,6 @@ import {
   TotalDestaque,
 } from '../../components/layout/Listagem'
 import { AvisoErro } from '../../components/ui/AvisoErro/AvisoErro'
-import { Carregando } from '../../components/ui/Carregando/Carregando'
 import { EstadoErro } from '../../components/ui/EstadoErro/EstadoErro'
 import { useFavoritarUniversidade } from '../../features/favoritos'
 import { formatarInteiro } from '../../lib/utils'
@@ -24,7 +24,7 @@ export default function Universidades() {
 
   function renderizarResultados() {
     if (listagem.carregando) {
-      return <Carregando mensagem="Carregando universidades…" />
+      return <EsqueletoGrade rotulo="Carregando universidades…" />
     }
 
     if (listagem.erro) {

@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { AvisoErro } from '../../../components/ui/AvisoErro/AvisoErro'
-import { Carregando } from '../../../components/ui/Carregando/Carregando'
+import { EsqueletoLista } from '../../../components/ui/Esqueleto/Esqueleto'
 import { EstadoErro } from '../../../components/ui/EstadoErro/EstadoErro'
 import { Tag } from '../../../components/ui/Tag/Tag'
 import { ROTULO_MODALIDADE } from '../../../features/cursos'
@@ -54,7 +54,7 @@ export function AbaCursos({
 }: AbaCursosProps) {
   function renderizarLista() {
     if (carregando) {
-      return <Carregando mensagem="Carregando cursos favoritos…" compacto />
+      return <EsqueletoLista rotulo="Carregando cursos favoritos…" />
     }
 
     if (erro) {

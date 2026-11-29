@@ -32,7 +32,7 @@ export default function UniversidadeDetalhe() {
   if (carregando) {
     return (
       <main className={styles.estado} aria-busy="true">
-        <Carregando mensagem="Carregando universidade…" />
+        <Carregando mensagem="Carregando universidade…" atraso />
       </main>
     )
   }

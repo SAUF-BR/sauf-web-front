@@ -37,6 +37,43 @@
   border-radius: $radius-lg;
 }
 
+.lista {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-md;
+}
+
+.item {
+  flex-direction: row;
+  align-items: center;
+  gap: $spacing-md;
+  padding: $spacing-md;
+}
+
+.itemImagem {
+  flex-shrink: 0;
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: $radius-md;
+}
+
+.itemTextos {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: $spacing-xs;
+}
+
+.itemAcao {
+  display: none;
+  flex-shrink: 0;
+  width: 8rem;
+
+  @media (min-width: $breakpoint-md) {
+    display: block;
+  }
+}
+
 .somenteLeitor {
   @include visually-hidden;
 }

@@ -1,0 +1,50 @@
+@use '../../../styles/variables' as *;
+
+// Mesma grade e medidas dos cards da listagem, para nada pular quando os dados chegam
+.grade {
+  display: grid;
+  gap: $spacing-md;
+
+  @media (min-width: $breakpoint-md) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @media (min-width: $breakpoint-xl) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-md;
+  padding: $spacing-md;
+  background: $color-surface;
+  border: 1px solid $color-border-light;
+  border-radius: $radius-lg;
+}
+
+.cabecalho {
+  display: flex;
+  align-items: flex-start;
+  gap: $spacing-md;
+}
+
+.imagem {
+  flex-shrink: 0;
+  width: 3.125rem;
+  height: 3.125rem;
+  border-radius: $radius-md;
+}
+
+.info {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: $spacing-xs;
+}
+
+.selos {
+  display: flex;
+  gap: $spacing-sm;
+}

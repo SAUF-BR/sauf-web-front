@@ -53,7 +53,7 @@ export default function Favoritos() {
     return (
       <main className={styles.pagina} aria-busy="true">
         <CabecalhoFavoritos />
-        <Carregando mensagem="Carregando seus favoritos…" />
+        <Carregando mensagem="Carregando seus favoritos…" atraso />
       </main>
     )
   }
