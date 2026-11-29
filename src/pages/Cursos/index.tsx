@@ -12,6 +12,7 @@ import { EstadoErro } from '../../components/ui/EstadoErro/EstadoErro'
 import { formatarInteiro } from '../../lib/utils'
 import { CardCursoGrid } from './components/CardCursoGrid/CardCursoGrid'
 import { FiltrosCursos } from './components/FiltrosCursos/FiltrosCursos'
+import { OrdenarCursos } from './components/OrdenarCursos/OrdenarCursos'
 import { useFiltrosCursos } from './useFiltrosCursos'
 
 export default function Cursos() {
@@ -104,6 +105,7 @@ export default function Cursos() {
         />
       }
     >
+      <OrdenarCursos ordem={listagem.ordem} onOrdenar={listagem.ordenar} />
       {renderizarResultados()}
     </Listagem>
   )

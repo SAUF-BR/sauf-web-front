@@ -1,5 +1,5 @@
 import type { Opcao } from '../../components/ui/Filtros'
-import type { GrauAcademico, Modalidade } from '../../features/cursos'
+import type { GrauAcademico, Modalidade, OrdemCursos } from '../../features/cursos'
 import { ESTADOS_BR, type UF } from '../../lib/utils'
 
 // A API filtra por um valor de cada vez; "todas"/"todos" quer dizer sem filtro
@@ -47,6 +47,16 @@ export const Opcoes_duracao: Opcao<Filtros['duracao']>[] = [
   { valor: '8', rotulo: 'Até 8 semestres' },
   { valor: '10', rotulo: 'Até 10' },
   { valor: '12', rotulo: 'Até 12' },
+]
+
+// Relevância = oferecidos em mais universidades primeiro, como os destaques da Home
+export const Opcoes_ordem: Opcao<OrdemCursos>[] = [
+  { valor: 'relevancia', rotulo: 'Relevância' },
+  { valor: 'nota-corte-desc', rotulo: 'Maior nota de corte' },
+  { valor: 'nota-corte-asc', rotulo: 'Menor nota de corte' },
+  { valor: 'nome', rotulo: 'Nome (A–Z)' },
+  { valor: 'nome-desc', rotulo: 'Nome (Z–A)' },
+  { valor: 'duracao', rotulo: 'Menor duração' },
 ]
 
 export const Opcoes_nota_corte: Opcao<Filtros['notaCorte']>[] = [

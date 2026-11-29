@@ -28,8 +28,20 @@ export interface Pagina<T> {
   totalPages: number
 }
 
+// Ordenações aceitas por GET /cursos?ordem= (D-113 da API); sem ordem, a API usa relevância
+export type OrdemCursos =
+  | 'relevancia'
+  | 'nome'
+  | 'nome-desc'
+  | 'nota-corte-desc'
+  | 'nota-corte-asc'
+  | 'duracao'
+
+export const Ordem_padrao_cursos: OrdemCursos = 'relevancia'
+
 export interface FiltrosCursosParams {
   busca?: string
+  ordem?: OrdemCursos
   area?: string
   modalidade?: string
   grau?: string
@@ -52,6 +64,7 @@ export function limparFiltrosCursos(filtros: FiltrosCursosParams): FiltrosCursos
   if (filtros.notaCorteMax) limpos.notaCorteMax = filtros.notaCorteMax
   if (filtros.uf) limpos.uf = filtros.uf
   if (filtros.cidade) limpos.cidade = filtros.cidade
+  if (filtros.ordem && filtros.ordem !== Ordem_padrao_cursos) limpos.ordem = filtros.ordem
 
   return limpos
 }

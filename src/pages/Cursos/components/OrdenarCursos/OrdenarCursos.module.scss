@@ -1,0 +1,14 @@
+@use '../../../../styles/variables' as *;
+
+.barra {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: $spacing-lg;
+}
+
+@media (max-width: #{$breakpoint-sm - 1px}) {
+  .barra > * {
+    flex: 1;
+    justify-content: space-between;
+  }
+}
