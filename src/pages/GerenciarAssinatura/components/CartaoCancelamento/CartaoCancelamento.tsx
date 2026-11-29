@@ -38,8 +38,13 @@ export function CartaoCancelamento({
           <p className={styles.pergunta}>Tem certeza que deseja cancelar?</p>
 
           <div className={styles.acoes}>
-            <Button className={styles.botaoConfirmar} disabled={cancelando} onClick={onConfirmar}>
-              {cancelando ? 'Cancelando…' : 'Sim, cancelar'}
+            <Button
+              className={styles.botaoConfirmar}
+              carregando={cancelando}
+              textoCarregando="Cancelando…"
+              onClick={onConfirmar}
+            >
+              Sim, cancelar
             </Button>
             <Button variant="outline" disabled={cancelando} onClick={() => setConfirmando(false)}>
               Manter assinatura

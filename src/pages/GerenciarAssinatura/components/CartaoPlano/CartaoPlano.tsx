@@ -22,6 +22,8 @@ type CartaoPlanoProps = {
   renovaEm?: string
   recursosNovos: RecursoPlano[]
   desabilitado?: boolean
+  // A ação deste cartão está em andamento
+  carregando?: boolean
   // Mensagem quando a ação deste cartão falhou
   erro?: string
   onEscolher: () => void
@@ -103,7 +105,7 @@ function montarAcao({
 }
 
 export function CartaoPlano(props: CartaoPlanoProps) {
-  const { plano, relacao, recursosNovos, desabilitado, erro } = props
+  const { plano, relacao, recursosNovos, desabilitado, carregando, erro } = props
   const atual = relacao === 'atual'
   const gratuito = planoGratuito(plano)
   const acao = montarAcao(props)
@@ -167,6 +169,7 @@ export function CartaoPlano(props: CartaoPlanoProps) {
           variant={acao.variante}
           fullWidth
           disabled={!acao.onClick || desabilitado}
+          carregando={carregando}
           onClick={acao.onClick}
         >
           {acao.rotulo}

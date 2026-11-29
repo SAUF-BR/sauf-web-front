@@ -113,8 +113,8 @@ export function FormAlterarSenha({ semSenhaAtual = false, onConcluir, onCancelar
           <Button variant="outline" onClick={onCancelar} disabled={alterar.isPending}>
             Cancelar
           </Button>
-          <Button type="submit" disabled={alterar.isPending}>
-            {alterar.isPending ? 'Salvando…' : 'Salvar nova senha'}
+          <Button type="submit" carregando={alterar.isPending} textoCarregando="Salvando…">
+            Salvar nova senha
           </Button>
         </div>
       </form>

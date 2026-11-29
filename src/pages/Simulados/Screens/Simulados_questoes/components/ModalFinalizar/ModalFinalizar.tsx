@@ -1,5 +1,6 @@
 import { useEffect, useRef, type KeyboardEvent } from 'react'
 import { AvisoErro } from '../../../../../../components/ui/AvisoErro/AvisoErro'
+import { IndicadorBotao } from '../../../../../../components/ui/Botao/Botao'
 import styles from './ModalFinalizar.module.scss'
 
 interface ModalFinalizarProps {
@@ -98,7 +99,9 @@ export function ModalFinalizar({
             className={styles.confirmar}
             onClick={onConfirmar}
             disabled={enviando}
+            aria-busy={enviando || undefined}
           >
+            {enviando && <IndicadorBotao />}
             {enviando ? 'Finalizando…' : 'Finalizar simulado'}
           </button>
         </div>

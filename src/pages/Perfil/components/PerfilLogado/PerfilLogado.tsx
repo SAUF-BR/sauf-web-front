@@ -133,9 +133,11 @@ export function PerfilLogado({ usuario }: PerfilLogadoProps) {
         <Button
           type="submit"
           form={ID_FORMULARIO}
-          disabled={!isDirty || atualizarPerfil.isPending}
+          disabled={!isDirty}
+          carregando={atualizarPerfil.isPending}
+          textoCarregando="Salvando…"
         >
-          {atualizarPerfil.isPending ? 'Salvando…' : 'Salvar alterações'}
+          Salvar alterações
         </Button>
       }
     >

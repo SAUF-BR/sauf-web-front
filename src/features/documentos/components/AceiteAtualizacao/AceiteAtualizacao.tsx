@@ -102,17 +102,25 @@ function JanelaAceite({ tipos }: { tipos: string[] }) {
           {sair.isError && <AvisoErro>{sair.error.message}</AvisoErro>}
 
           <div className={styles.acoes}>
-            <Button variant="outline" onClick={() => sair.mutate()} disabled={sair.isPending || aceitar.isPending}>
-              {sair.isPending ? 'Saindo…' : 'Sair da conta'}
+            <Button
+              variant="outline"
+              onClick={() => sair.mutate()}
+              disabled={aceitar.isPending}
+              carregando={sair.isPending}
+              textoCarregando="Saindo…"
+            >
+              Sair da conta
             </Button>
             <Button
               className={styles.botaoAceitar}
-              disabled={!todosAceitos || aceitar.isPending}
+              disabled={!todosAceitos || sair.isPending}
+              carregando={aceitar.isPending}
+              textoCarregando="Salvando…"
               onClick={() =>
                 aceitar.mutate(documentos.map((documento) => ({ tipo: documento.tipo, versao: documento.versao })))
               }
             >
-              {aceitar.isPending ? 'Salvando…' : 'Aceitar e continuar'}
+              Aceitar e continuar
             </Button>
           </div>
         </footer>

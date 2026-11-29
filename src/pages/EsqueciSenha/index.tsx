@@ -99,8 +99,8 @@ export default function EsqueciSenha() {
           {erroSemCampo && <AvisoErro>{entrar.error.message}</AvisoErro>}
           {pedir.isError && <AvisoErro>{pedir.error.message}</AvisoErro>}
 
-          <Button type="submit" fullWidth disabled={entrar.isPending}>
-            {entrar.isPending ? 'Conferindo…' : 'Entrar'}
+          <Button type="submit" fullWidth carregando={entrar.isPending} textoCarregando="Conferindo…">
+            Entrar
           </Button>
         </form>
 
@@ -133,8 +133,8 @@ export default function EsqueciSenha() {
 
         {pedir.isError && <AvisoErro>{pedir.error.message}</AvisoErro>}
 
-        <Button type="submit" fullWidth disabled={pedir.isPending}>
-          {pedir.isPending ? 'Enviando…' : 'Enviar código'}
+        <Button type="submit" fullWidth carregando={pedir.isPending} textoCarregando="Enviando…">
+          Enviar código
         </Button>
       </form>
 

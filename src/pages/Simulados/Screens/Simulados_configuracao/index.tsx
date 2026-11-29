@@ -6,6 +6,7 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { ROTAS } from '../../../../routes/paths'
 import { EstadoConsulta } from '../../../../components/ui/EstadoConsulta/EstadoConsulta'
 import { AvisoErro } from '../../../../components/ui/AvisoErro/AvisoErro'
+import { IndicadorBotao } from '../../../../components/ui/Botao/Botao'
 import {
   NOME_AREA,
   ORDEM_AREAS,
@@ -465,7 +466,13 @@ function Formulario({ opcoes }: { opcoes: OpcoesSimulado }) {
 
           {criar.isError && <AvisoErro>{criar.error.message}</AvisoErro>}
 
-          <button type="submit" className={styles.startBtn} disabled={criar.isPending || erroTamanho !== null}>
+          <button
+            type="submit"
+            className={styles.startBtn}
+            disabled={criar.isPending || erroTamanho !== null}
+            aria-busy={criar.isPending || undefined}
+          >
+            {criar.isPending && <IndicadorBotao />}
             {criar.isPending ? 'Criando…' : 'Começar simulado'}
           </button>
 

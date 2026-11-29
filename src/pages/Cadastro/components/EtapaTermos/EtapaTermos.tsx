@@ -96,8 +96,14 @@ export function EtapaTermos({ etapaAtual, criando, erro, onVoltar, onCriar }: Et
           >
             Cancelar
           </Button>
-          <Button className={styles.botaoCriar} disabled={!todosAceitos || criando} onClick={criar}>
-            {criando ? 'Criando conta…' : 'Aceitar e criar conta'}
+          <Button
+            className={styles.botaoCriar}
+            disabled={!todosAceitos}
+            carregando={criando}
+            textoCarregando="Criando conta…"
+            onClick={criar}
+          >
+            Aceitar e criar conta
           </Button>
         </div>
       </footer>

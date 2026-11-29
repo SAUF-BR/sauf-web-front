@@ -54,6 +54,13 @@ export default function GerenciarAssinatura() {
             if (cancelar.isError && planoId === planoFree?.id) return cancelar.error.message
           }
 
+          // O indicador aparece no botão do cartão clicado, pelo mesmo critério do erro
+          function carregandoNoCartao(planoId: string) {
+            if (trocarPlano.isPending) return trocarPlano.variables === planoId
+            if (reativar.isPending) return planoId === planoAtual?.id
+            return cancelar.isPending && planoId === planoFree?.id
+          }
+
           // Voltar ao Free é cancelar o plano pago: o Free não se assina
           function escolher(plano: (typeof planos)[number]) {
             if (planoGratuito(plano)) cancelar.mutate()
@@ -94,6 +101,7 @@ export default function GerenciarAssinatura() {
                         renovaEm={assinatura?.renovaEm}
                         recursosNovos={recursosNovos(plano, todos)}
                         desabilitado={ocupado}
+                        carregando={carregandoNoCartao(plano.id)}
                         erro={erroDoCartao(plano.id)}
                         onEscolher={() => escolher(plano)}
                         onReativar={() => reativar.mutate()}

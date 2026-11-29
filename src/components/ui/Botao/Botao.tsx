@@ -36,8 +36,13 @@ export function Button({
       aria-busy={carregando || undefined}
       {...rest}
     >
-      {carregando && <span className={styles.indicador} aria-hidden="true" />}
+      {carregando && <IndicadorBotao />}
       {carregando && textoCarregando ? textoCarregando : children}
     </button>
   )
+}
+
+// Para botões com estilo próprio: o mesmo indicador, junto com aria-busy no botão
+export function IndicadorBotao() {
+  return <span className={styles.indicador} aria-hidden="true" />
 }

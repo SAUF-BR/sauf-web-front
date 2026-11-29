@@ -102,8 +102,14 @@ export default function Login() {
               já vem pronta do ErroApi (lib/api/erros.ts) */}
           {entrar.isError && <AvisoErro>{entrar.error.message}</AvisoErro>}
 
-          <Button type="submit" fullWidth className={styles.botaoEntrar} disabled={entrar.isPending}>
-            {entrar.isPending ? 'Entrando…' : 'Entrar'}
+          <Button
+            type="submit"
+            fullWidth
+            className={styles.botaoEntrar}
+            carregando={entrar.isPending}
+            textoCarregando="Entrando…"
+          >
+            Entrar
           </Button>
           <div className={styles.cadastro}>
             <span>Primeiro acesso?</span>

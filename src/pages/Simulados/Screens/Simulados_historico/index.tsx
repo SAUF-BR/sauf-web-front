@@ -8,6 +8,7 @@ import { Titulo } from '../../../../components/ui/Titulo/Titulo'
 import { EstadoConsulta } from '../../../../components/ui/EstadoConsulta/EstadoConsulta'
 import { EsqueletoRevisao } from './components/EsqueletoRevisao/EsqueletoRevisao'
 import { AvisoErro } from '../../../../components/ui/AvisoErro/AvisoErro'
+import { IndicadorBotao } from '../../../../components/ui/Botao/Botao'
 import { Seletor } from '../../compartilhados/Seletor/Seletor'
 import { FilterPillButton } from './components/FilterPillButton/FilterPillButton'
 import { Trilha } from '../../compartilhados/Trilha/Trilha'
@@ -215,6 +216,7 @@ function Revisao({ revisao }: { revisao: RevisaoSimulado }) {
                 type="button"
                 className={styles.refazerBtn}
                 disabled={paraRefazer === 0 || refazer.isPending}
+                aria-busy={refazer.isPending || undefined}
                 title={
                   paraRefazer === 0
                     ? 'Você acertou todas as questões deste simulado'
@@ -222,6 +224,7 @@ function Revisao({ revisao }: { revisao: RevisaoSimulado }) {
                 }
                 onClick={refazerErros}
               >
+                {refazer.isPending && <IndicadorBotao />}
                 {refazer.isPending ? 'Criando…' : `Refazer erros e em branco (${paraRefazer})`}
               </button>
             </div>

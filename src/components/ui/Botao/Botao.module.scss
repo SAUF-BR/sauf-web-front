@@ -51,7 +51,9 @@
 
 // Mesmo círculo do Carregando, no tamanho e na cor do texto do botão
 .indicador {
+    display: inline-block;
     flex-shrink: 0;
+    vertical-align: -0.15em;
     width: 1em;
     height: 1em;
     margin-right: $spacing-sm;

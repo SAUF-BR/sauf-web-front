@@ -20,10 +20,12 @@ export function CartaoSair({ descricao, desabilitado = false, saindo = false, on
       <Button
         variant="outline"
         className={styles.acao}
-        disabled={desabilitado || saindo}
+        disabled={desabilitado}
+        carregando={saindo}
+        textoCarregando="Saindo…"
         onClick={onSair}
       >
-        {saindo ? 'Saindo…' : 'Sair da conta'}
+        Sair da conta
       </Button>
     </Card>
   )

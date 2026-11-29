@@ -94,8 +94,14 @@ export function EtapaDados({
 
         {erro && <AvisoErro>{erro}</AvisoErro>}
 
-        <Button type="submit" fullWidth className={styles.botaoContinuar} disabled={conferindo}>
-          {conferindo ? 'Conferindo…' : 'Continuar'}
+        <Button
+          type="submit"
+          fullWidth
+          className={styles.botaoContinuar}
+          carregando={conferindo}
+          textoCarregando="Conferindo…"
+        >
+          Continuar
         </Button>
       </form>
 
