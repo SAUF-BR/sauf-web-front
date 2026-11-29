@@ -1,0 +1,34 @@
+@use '../../../styles/variables' as *;
+@use '../../../styles/mixins' as *;
+
+.fonte {
+  display: inline-flex;
+  align-items: center;
+  gap: $spacing-xs;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: $color-blue-primary;
+  text-decoration: none;
+  border-radius: $radius-sm;
+
+  &:hover .dominio {
+    text-decoration: underline;
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+}
+
+.icone {
+  flex-shrink: 0;
+  color: $color-green;
+}
+
+.dominio {
+  text-underline-offset: 2px;
+}
+
+.somenteLeitor {
+  @include visually-hidden;
+}

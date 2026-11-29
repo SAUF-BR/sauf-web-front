@@ -219,3 +219,35 @@ export function useFavoritarUniversidade() {
 
   return { ehFavorita, alternarFavorita, erro }
 }
+
+// Coração das ofertas (o curso numa universidade, D-38). Visitante que clica vai para o login e volta depois.
+export function useFavoritarOferta() {
+  const { data: usuario } = useUsuarioAtual()
+  const logado = Boolean(usuario)
+  const ids = useCursosFavoritosIds()
+  const alternar = useAlternarCursoFavorito()
+  const navigate = useNavigate()
+  const location = useLocation()
+
+  function ehFavorita(ofertaId: string) {
+    return logado && (ids.data?.has(ofertaId) ?? false)
+  }
+
+  function alternarFavorita(ofertaId: string) {
+    if (!logado) {
+      navigate(ROTAS.login, { state: { de: location } })
+      return
+    }
+
+    alternar.mutate({ cursoId: ofertaId, favoritar: !ehFavorita(ofertaId) })
+  }
+
+  // O coração da oferta que está sendo salva ou removida fica travado até a API responder
+  function alternando(ofertaId: string) {
+    return alternar.isPending && alternar.variables?.cursoId === ofertaId
+  }
+
+  const erro = alternar.isError ? alternar.error.message : null
+
+  return { ehFavorita, alternarFavorita, alternando, erro }
+}

@@ -2,5 +2,6 @@
 export * from './types'
 export * from './utils'
 export * from './hooks'
+export * from './ofertas'
 export type { FiltrosCursosParams } from './api'
 export { CursoCard } from './components/CursoCard/CursoCard'

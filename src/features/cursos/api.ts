@@ -1,7 +1,7 @@
 
 import { apiClient } from '../../lib/api/client'
 import { endpoints } from '../../lib/api/endpoints'
-import type { Curso, CursosPorArea } from './types'
+import type { Curso, CursosPorArea, OfertaCurso } from './types'
 
 export interface CursoApi {
   id: string
@@ -92,6 +92,16 @@ function paraCurso(item: CursoApi): Curso {
     notaCorteSisu: item.notaCorteSisuMedia,
     totalUniversidades: item.totalUniversidades,
   }
+}
+
+// Um curso tem no máximo uma dúzia de ofertas; 50 é o limite de página da API
+const Limite_ofertas = 50
+
+export async function getOfertasCurso(cursoId: string): Promise<Pagina<OfertaCurso>> {
+  const { data } = await apiClient.get<Pagina<OfertaCurso>>(endpoints.cursos.ofertas(cursoId), {
+    params: { page: 0, size: Limite_ofertas },
+  })
+  return data
 }
 
 // Mantemos as outras funções existentes até integrarmos suas respectivas telas.

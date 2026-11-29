@@ -6,6 +6,7 @@ import {
   getCursosListagem,
   getCursosPorArea,
   getCursosRecomendados,
+  getOfertasCurso,
   getTotalCursos,
   limparFiltrosCursos,
 } from './api'
@@ -56,6 +57,17 @@ export function useCurso(cursoId: string | undefined) {
   return useQuery({
     queryKey: [...cursosKeys.all, 'detalhe', cursoId],
     queryFn: () => getCurso(cursoId ?? ''),
+    enabled: !!cursoId,
+    staleTime: 5 * 60 * 1000,
+  })
+}
+
+// Universidades que ofertam o curso, com o texto e o link oficial de cada página
+export function useOfertasCurso(cursoId: string | undefined) {
+  return useQuery({
+    queryKey: [...cursosKeys.all, 'ofertas', cursoId],
+    queryFn: () => getOfertasCurso(cursoId ?? ''),
+    select: (pagina) => pagina.content,
     enabled: !!cursoId,
     staleTime: 5 * 60 * 1000,
   })
