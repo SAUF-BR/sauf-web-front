@@ -3,10 +3,10 @@ import type { PlanoAssinatura } from '../../types'
 import { useUsuarioAtual } from '../auth'
 import {
   cancelarAssinatura,
+  criarCheckoutAssinatura,
   getAssinaturaAtual,
   getPlanos,
   reativarAssinatura,
-  trocarPlano,
 } from './api'
 
 // Só em desenvolvimento (.env.development): libera as telas de assinante sem pagamento.
@@ -76,12 +76,18 @@ function useRecarregarAssinatura() {
   }
 }
 
-export function useTrocarPlano() {
-  const recarregar = useRecarregarAssinatura()
-
+/**
+ * Cria a sessão de checkout no Stripe e redireciona o navegador para a página
+ * hospedada. O usuário volta ao app em {@code /perfil/assinatura?checkout=sucesso|cancelado}.
+ * Exige o aceite do termo de maior de idade (ADR-BE-014).
+ */
+export function useAssinarComCheckout() {
   return useMutation({
-    mutationFn: (plano: PlanoAssinatura) => trocarPlano(plano),
-    ...recarregar,
+    mutationFn: ({ plano, aceiteTermo }: { plano: PlanoAssinatura; aceiteTermo: boolean }) =>
+      criarCheckoutAssinatura(plano, aceiteTermo),
+    onSuccess: ({ url }) => {
+      window.location.href = url
+    },
   })
 }
 

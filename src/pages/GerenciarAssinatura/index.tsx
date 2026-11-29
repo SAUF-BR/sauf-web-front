@@ -1,19 +1,23 @@
+import { useEffect, useState } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import { EstadoConsulta } from '../../components/ui/EstadoConsulta/EstadoConsulta'
 import {
   compararPlano,
   obterSituacao,
   planoGratuito,
   recursosNovos,
+  useAssinarComCheckout,
   useAssinaturaAtual,
   useCancelarAssinatura,
   usePlanos,
   useReativarAssinatura,
-  useTrocarPlano,
+  type Plano,
 } from '../../features/assinatura'
 import { ROTAS } from '../../routes/paths'
 import { Trilha } from '../Simulados/compartilhados/Trilha/Trilha'
 import { CartaoCancelamento } from './components/CartaoCancelamento/CartaoCancelamento'
 import { CartaoPlano } from './components/CartaoPlano/CartaoPlano'
+import { ModalCheckout } from './components/ModalCheckout/ModalCheckout'
 import { ResumoAssinatura } from './components/ResumoAssinatura/ResumoAssinatura'
 import { TEXTOS_CABECALHO } from './conteudo'
 import styles from './index.module.scss'
@@ -21,10 +25,12 @@ import styles from './index.module.scss'
 export default function GerenciarAssinatura() {
   const consultaPlanos = usePlanos()
   const consultaAssinatura = useAssinaturaAtual()
-  const trocarPlano = useTrocarPlano()
+  const checkout = useAssinarComCheckout()
   const cancelar = useCancelarAssinatura()
   const reativar = useReativarAssinatura()
-  const ocupado = trocarPlano.isPending || reativar.isPending || cancelar.isPending
+  const [planoEscolhido, setPlanoEscolhido] = useState<Plano | null>(null)
+  const avisoRetorno = useAvisoRetornoCheckout()
+  const ocupado = checkout.isPending || reativar.isPending || cancelar.isPending
 
   return (
     <main>
@@ -47,8 +53,8 @@ export default function GerenciarAssinatura() {
           // O erro aparece no cartão onde a pessoa clicou: o plano escolhido ou,
           // para reativar, o plano atual
           function erroDoCartao(planoId: string) {
-            if (trocarPlano.isError && trocarPlano.variables === planoId) {
-              return trocarPlano.error.message
+            if (checkout.isError && checkout.variables?.plano === planoId) {
+              return checkout.error.message
             }
             if (reativar.isError && planoId === planoAtual?.id) return reativar.error.message
             if (cancelar.isError && planoId === planoFree?.id) return cancelar.error.message
@@ -56,19 +62,22 @@ export default function GerenciarAssinatura() {
 
           // O indicador aparece no botão do cartão clicado, pelo mesmo critério do erro
           function carregandoNoCartao(planoId: string) {
-            if (trocarPlano.isPending) return trocarPlano.variables === planoId
+            if (checkout.isPending) return checkout.variables?.plano === planoId
             if (reativar.isPending) return planoId === planoAtual?.id
             return cancelar.isPending && planoId === planoFree?.id
           }
 
-          // Voltar ao Free é cancelar o plano pago: o Free não se assina
-          function escolher(plano: (typeof planos)[number]) {
+          // Voltar ao Free é cancelar o plano pago: o Free não se assina.
+          // Assinar/trocar passa pelo Stripe Checkout (ADR-BE-014): abrimos o modal de aceite.
+          function escolher(plano: Plano) {
             if (planoGratuito(plano)) cancelar.mutate()
-            else trocarPlano.mutate(plano.id)
+            else setPlanoEscolhido(plano)
           }
 
           return (
             <>
+              {avisoRetorno && <div className={styles.avisoRetorno}>{avisoRetorno}</div>}
+
               <section className={styles.cabecalho}>
                 <div className={styles.cabecalhoConteudo}>
                   <div>
@@ -122,10 +131,52 @@ export default function GerenciarAssinatura() {
                   </div>
                 )}
               </div>
+
+              {planoEscolhido && (
+                <ModalCheckout
+                  plano={planoEscolhido}
+                  carregando={checkout.isPending}
+                  erro={checkout.isError ? checkout.error.message : undefined}
+                  onConfirmar={(aceiteTermo) =>
+                    checkout.mutate({ plano: planoEscolhido.id, aceiteTermo })
+                  }
+                  onFechar={() => {
+                    checkout.reset()
+                    setPlanoEscolhido(null)
+                  }}
+                />
+              )}
             </>
           )
         }}
       </EstadoConsulta>
     </main>
   )
+}
+
+/**
+ * Quando o usuário volta do Checkout do Stripe, a URL traz {@code ?checkout=sucesso|cancelado}.
+ * Mostramos um aviso curto e limpamos o parâmetro para não repetir no refresh.
+ */
+function useAvisoRetornoCheckout() {
+  const [params, setParams] = useSearchParams()
+  const checkoutParam = params.get('checkout')
+
+  useEffect(() => {
+    if (!checkoutParam) return
+    const timer = setTimeout(() => {
+      const atuais = new URLSearchParams(params)
+      atuais.delete('checkout')
+      setParams(atuais, { replace: true })
+    }, 6000)
+    return () => clearTimeout(timer)
+  }, [checkoutParam, params, setParams])
+
+  if (checkoutParam === 'sucesso') {
+    return 'Pagamento confirmado! Sua assinatura foi ativada. Pode levar alguns segundos para aparecer.'
+  }
+  if (checkoutParam === 'cancelado') {
+    return 'Você cancelou o checkout. Você pode tentar de novo quando quiser.'
+  }
+  return null
 }
