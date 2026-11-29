@@ -285,9 +285,3 @@ export const detalhesCursoMock: Record<string, DetalhesCurso> = {
     ],
   },
 }
-
-export const vagasAnoRegiaoMock: Record<string, number> = {
-  'c-biomedicina-uem': 1240,
-}
-
-export const notaAlunoMock = 698

@@ -1,11 +1,17 @@
+@use 'sass:color';
 @use '../../../../styles/variables' as *;
+@use '../../../../styles/mixins' as *;
 
 .layout {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 280px;
-  align-items: start;
-  gap: 32px;
-  padding: 28px 0;
+  gap: $spacing-lg;
+  padding: $spacing-lg 0;
+
+  @media (min-width: $breakpoint-lg) {
+    grid-template-columns: minmax(0, 1fr) 17.5rem;
+    align-items: start;
+    gap: $spacing-xl;
+  }
 }
 
 .conteudoPrincipal {
@@ -13,209 +19,123 @@
 }
 
 .secao {
-  margin-bottom: 32px;
+  margin-bottom: $spacing-xl;
+  // Ao pular pelo link "Ver universidades", o título não fica embaixo do header fixo
+  scroll-margin-top: calc(#{$header-height} + #{$spacing-md});
 
   h2 {
-    margin: 0 0 14px;
-    color: $color-blue-primary;
-    font-size: 1.80rem;
+    margin-bottom: $spacing-md;
     font-family: $font-serif;
+    font-size: 1.75rem;
     font-weight: 400;
     line-height: 1.2;
-  }
-
-  p {
-    margin: 0;
-    color: $color-text-muted;
-    line-height: 1.8;
-  }
-}
-
-.areas {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-
-  li {
-    padding: 14px;
-    border: 1px solid $color-border-light;
-    border-radius: $radius-md;
-    color: #444640;
-    background: $color-surface;
-  }
-}
-
-.universidade {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  padding: $spacing-md;
-  border: 1px solid $color-border-light;
-  border-radius: $radius-md;
-  color: inherit;
-  text-decoration: none;
-
-  h3 {
-    margin: 0 0 5px;
     color: $color-blue-primary;
-    font-size: 1rem;
-  }
-
-  p {
-    color: $color-grey;
-    font-size: 0.875rem;
-  }
-
-  &:hover {
-    text-decoration: none;
   }
 }
 
-.sigla {
+.semDados,
+.contagem {
+  font-size: 0.9375rem;
+  color: $color-text-secondary;
+}
+
+.contagem {
+  margin-bottom: $spacing-md;
+}
+
+.origem {
   display: flex;
-  flex-shrink: 0;
+  flex-wrap: wrap;
   align-items: center;
-  justify-content: center;
-  width: 52px;
-  height: 52px;
-  border-radius: $radius-md;
-  background: $color-fundo-lateral;
-  color: $color-blue-primary;
-  font-weight: 700;
+  gap: $spacing-xs $spacing-md;
+  margin-top: $spacing-md;
+  font-size: 0.8125rem;
+  color: $color-text-secondary;
 }
 
-.nota {
-  margin-top: 10px !important;
-  color: $color-grey !important;
-  font-size: 0.8rem;
-}
-
-.painel {
-  padding: 20px;
-  border: 1px solid $color-border-light;
-  border-radius: $radius-lg;
-  background: $color-fundo-lateral;
-
-  h2 {
-    margin: 0 0 18px;
-    color: $color-blue-primary;
-    font-size: 1.2rem;
-  }
-}
-
-.itemPainel {
+.esqueletoTexto {
   display: flex;
   flex-direction: column;
-  gap: 5px;
-  padding: 13px 0;
-  border-bottom: 1px solid $color-border-light;
-
-  &:last-child {
-    border-bottom: 0;
-  }
-
-  span {
-    color: $color-grey;
-    font-size: 0.85rem;
-  }
-
-  strong {
-    color: #333630;
-    font-size: 0.95rem;
-    overflow-wrap: anywhere;
-  }
+  gap: $spacing-sm;
 }
 
-@media (max-width: 800px) {
-  .layout {
-    grid-template-columns: 1fr;
-    gap: 8px;
-  }
-
-  .painel {
-    order: -1;
-  }
+.vazio {
+  padding: $spacing-xl $spacing-lg;
+  text-align: center;
+  color: $color-text-secondary;
+  background: $color-fundo-lateral;
+  border: 1px dashed $color-border-light;
+  border-radius: $radius-lg;
 }
 
-@media (max-width: 480px) {
-  .areas {
-    grid-template-columns: 1fr;
-  }
+.ofertas {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-md;
 }
 
 .cardsInformativos {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
-  margin-bottom: 28px;
+  gap: $spacing-sm;
+  margin-bottom: $spacing-xl;
+
+  @media (min-width: $breakpoint-sm) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
 
 .cardInformativo {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 5px;
+  gap: $spacing-xs;
   min-width: 0;
-  min-height: 62px;
-  padding: 12px;
+  min-height: 4rem;
+  padding: $spacing-sm $spacing-md;
+  background: $color-surface;
   border: 1px solid $color-border-light;
   border-radius: $radius-md;
-  background: $color-surface;
-  box-sizing: border-box;
 }
 
 .cardRotulo {
-  color: #9a9d99;
-  font-size: 0.65rem;
+  font-size: 0.6875rem;
   font-weight: 700;
   letter-spacing: 0.04em;
-}
-
-.cardValor {
-  display: flex;
-  align-items: baseline;
-  gap: 5px;
-
-  strong {
-    color: $color-blue-primary;
-    font-size: 1.2rem;
-  }
-
-  span {
-    color: $color-grey;
-    font-size: 0.7rem;
-  }
+  text-transform: uppercase;
+  color: $color-text-secondary;
 }
 
 .cardValorUnico {
-  color: $color-blue-primary;
+  margin: 0;
   font-size: 1.2rem;
+  font-weight: 700;
+  color: $color-blue-primary;
 }
 
-@media (max-width: 600px) {
-  .cardsInformativos {
-    grid-template-columns: 1fr;
+.colunaLateral {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-sm;
+  min-width: 0;
+
+  @media (min-width: $breakpoint-lg) {
+    position: sticky;
+    top: calc(#{$header-height} + #{$spacing-md});
   }
 }
 
 .chanceCard {
-  align-self: start;
-  min-width: 0;
   padding: $spacing-md;
-  border: 1px solid #e7e0d5;
-  border-radius: $radius-lg;
   background: $color-fundo-lateral;
-  box-sizing: border-box;
+  border: 1px solid $color-border-light;
+  border-radius: $radius-lg;
 }
 
 .chanceTitulo {
-  margin: 0 0 $spacing-sm;
-  color: $color-blue-primary;
+  margin-bottom: $spacing-sm;
   font-size: 0.875rem;
   font-weight: 600;
+  color: $color-blue-primary;
 }
 
 .chanceResultado {
@@ -226,14 +146,14 @@
   margin-bottom: $spacing-sm;
 
   strong {
-    color: #28634f;
-    font-size: 1.8rem;
+    font-size: 1.75rem;
     line-height: 1.1;
+    color: $color-green;
   }
 
   span {
-    color: #898b85;
     font-size: 0.75rem;
+    color: $color-text-secondary;
   }
 }
 
@@ -241,16 +161,18 @@
   width: 100%;
   height: 6px;
   overflow: hidden;
+  background: $color-border-light;
   border-radius: $radius-full;
-  background: #e5ded2;
 }
 
 .chanceProgresso {
   height: 100%;
   border-radius: inherit;
-  transition:
-    width 0.3s ease,
-    background-color 0.3s ease;
+  transition: width 0.3s ease;
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
 }
 
 .baixa {
@@ -258,77 +180,67 @@
 }
 
 .media {
-  background: #e8b52e;
+  background: $color-yellow;
 }
 
 .alta {
-  background: #28634f;
+  background: $color-green;
 }
 
 .indisponivel {
-  background: #a0a0a0;
+  background: $color-grey;
 }
 
 .chanceDescricao {
-  margin: $spacing-sm 0 0;
-  color: #898b85;
+  margin-top: $spacing-sm;
   font-size: 0.75rem;
   line-height: 1.5;
+  color: $color-text-secondary;
 }
 
-.colunaLateral {
-  display: flex;
-  flex-direction: column;
-  align-self: start;
-  gap: 12px;
-  min-width: 0;
+.chanceLink {
+  display: inline-block;
+  margin-top: $spacing-sm;
+  font-size: 0.8125rem;
+  font-weight: 700;
+
+  @include text-link;
 }
 
 .botaoIngresso,
-.botaoFavorito {
+.botaoSecundario {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 100%;
-  min-height: 40px;
-  padding: 10px 14px;
-  border: 1px solid #28634f;
-  border-radius: $radius-md;
-  font: inherit;
-  font-size: 0.8rem;
-  font-weight: 600;
+  min-height: 2.75rem;
+  padding: $spacing-sm $spacing-md;
+  font-size: 0.875rem;
+  font-weight: 700;
   text-align: center;
   text-decoration: none;
-  cursor: pointer;
-  box-sizing: border-box;
-  transition:
-    background-color 0.2s ease,
-    color 0.2s ease;
+  border: 1px solid $color-green;
+  border-radius: 0.625rem;
+  transition: background-color 0.15s;
+
+  &:focus-visible {
+    @include focus-ring;
+  }
 }
 
 .botaoIngresso {
-  background: #28634f;
-  color: $color-surface;
+  color: $color-white;
+  background: $color-green;
 
   &:hover {
-    background: #204b3e;
+    background: color.adjust($color-green, $lightness: -5%);
   }
 }
 
-.botaoFavorito {
+.botaoSecundario {
+  color: $color-green;
   background: transparent;
-  color: #28634f;
 
   &:hover {
-    background: #e8f0ec;
-  }
-}
-
-.favoritoSalvo {
-  background: #28634f;
-  color: $color-surface;
-
-  &:hover {
-    background: #204b3e;
+    background: $color-green-soft;
   }
 }
