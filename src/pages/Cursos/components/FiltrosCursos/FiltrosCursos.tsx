@@ -1,11 +1,13 @@
 import {
   CampoSelect,
+  CampoSelectBusca,
   GrupoBotoes,
   LinhaCampos,
   PainelFiltros,
   type ChipFiltro,
   type Opcao,
 } from '../../../../components/ui/Filtros'
+import type { Universidade } from '../../../../features/universidades'
 import { ESTADOS_BR } from '../../../../lib/utils'
 import {
   Filtros_vazios,
@@ -21,6 +23,14 @@ type FiltrosCursosProps = {
   filtros: Filtros
   areas: { id: string; nome: string }[]
   cidades: string[]
+  universidade: string
+  universidades: {
+    lista: Universidade[]
+    carregando: boolean
+    erro: string | null
+    tentarDeNovo: () => void
+  }
+  onFiltrarUniversidade: (id: string) => void
   onAtualizar: (parcial: Partial<Filtros>) => void
   onLimpar: () => void
 }
@@ -29,9 +39,37 @@ function rotuloDe<T extends string>(opcoes: Opcao<T>[], valor: T) {
   return opcoes.find((opcao) => opcao.valor === valor)?.rotulo ?? valor
 }
 
-export function FiltrosCursos({ filtros, areas, cidades, onAtualizar, onLimpar }: FiltrosCursosProps) {
+// "UEM · Universidade Estadual de Maringá"; a busca também acha pela sigla sozinha
+function rotuloUniversidade({ nome, sigla }: Universidade) {
+  return sigla ? `${sigla} · ${nome}` : nome
+}
+
+export function FiltrosCursos({
+  filtros,
+  areas,
+  cidades,
+  universidade,
+  universidades,
+  onFiltrarUniversidade,
+  onAtualizar,
+  onLimpar,
+}: FiltrosCursosProps) {
   const opcoesArea = areas.map((area) => ({ valor: area.id, rotulo: area.nome }))
+  const opcoesUniversidade = universidades.lista.map((item) => ({
+    valor: item.id,
+    rotulo: rotuloUniversidade(item),
+    apelido: item.sigla,
+  }))
   const chips: ChipFiltro[] = []
+
+  if (universidade) {
+    const escolhida = universidades.lista.find((item) => item.id === universidade)
+    chips.push({
+      id: 'universidade',
+      rotulo: escolhida ? (escolhida.sigla ?? escolhida.nome) : 'Universidade',
+      remover: () => onFiltrarUniversidade(''),
+    })
+  }
 
   if (filtros.area) {
     chips.push({
@@ -87,6 +125,18 @@ export function FiltrosCursos({ filtros, areas, cidades, onAtualizar, onLimpar }
 
   return (
     <PainelFiltros chips={chips} onLimpar={onLimpar}>
+      <CampoSelectBusca
+        rotulo="Universidade"
+        valor={universidade}
+        opcoes={opcoesUniversidade}
+        placeholder="Digite o nome ou a sigla"
+        semResultados="Nenhuma universidade com esse nome"
+        carregando={universidades.carregando}
+        erro={universidades.erro && 'Não foi possível carregar as universidades.'}
+        onTentarDeNovo={universidades.tentarDeNovo}
+        onChange={onFiltrarUniversidade}
+      />
+
       <CampoSelect
         rotulo="Área de estudo"
         valor={filtros.area}

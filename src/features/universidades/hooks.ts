@@ -2,6 +2,7 @@ import { keepPreviousData, useInfiniteQuery, useQuery } from '@tanstack/react-qu
 import {
   getCidadesComUniversidade,
   getContagensUniversidades,
+  getTodasUniversidades,
   getUniversidadeDetalhe,
   getUniversidades,
   getUniversidadesEmDestaque,
@@ -12,6 +13,7 @@ import type { FiltrosUniversidadesApi } from './types'
 export const universidadesKeys = {
   all: ['universidades'] as const,
   destaques: () => [...universidadesKeys.all, 'destaques'] as const,
+  todas: () => [...universidadesKeys.all, 'todas'] as const,
   lista: (filtros: FiltrosUniversidadesApi) => [...universidadesKeys.all, 'lista', filtros] as const,
   contagens: (filtros: FiltrosUniversidadesApi) =>
     [...universidadesKeys.all, 'contagens', filtros] as const,
@@ -23,6 +25,14 @@ export function useUniversidadesEmDestaque() {
   return useQuery({
     queryKey: universidadesKeys.destaques(),
     queryFn: getUniversidadesEmDestaque,
+  })
+}
+
+export function useTodasUniversidades() {
+  return useQuery({
+    queryKey: universidadesKeys.todas(),
+    queryFn: getTodasUniversidades,
+    staleTime: 10 * 60 * 1000,
   })
 }
 

@@ -100,6 +100,9 @@ export default function Cursos() {
           filtros={listagem.filtros}
           areas={listagem.areas}
           cidades={listagem.cidades}
+          universidade={listagem.universidade}
+          universidades={listagem.universidades}
+          onFiltrarUniversidade={listagem.filtrarUniversidade}
           onAtualizar={listagem.atualizar}
           onLimpar={listagem.limpar}
         />

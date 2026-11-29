@@ -57,6 +57,17 @@ export async function getUniversidades(
   return data
 }
 
+// Todas as universidades acompanhadas, por nome (filtro de universidade da tela de cursos).
+// São poucas (5 hoje); 50 é o máximo por página da API, folga de sobra para o seletor.
+const Limite_todas_universidades = 50
+
+export async function getTodasUniversidades(): Promise<Universidade[]> {
+  const { data } = await apiClient.get<Paginado<UniversidadeListagemApi>>(endpoints.universidades.list, {
+    params: { page: 0, size: Limite_todas_universidades, sort: 'nome,asc' },
+  })
+  return data.content
+}
+
 export async function getContagensUniversidades(
   filtros: FiltrosUniversidadesApi,
 ): Promise<ContagensUniversidades> {

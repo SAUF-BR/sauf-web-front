@@ -42,6 +42,8 @@ export const Ordem_padrao_cursos: OrdemCursos = 'relevancia'
 export interface FiltrosCursosParams {
   busca?: string
   ordem?: OrdemCursos
+  // Id da universidade (D-115 da API): só cursos com oferta nela, com os números dela
+  universidade?: string
   area?: string
   modalidade?: string
   grau?: string
@@ -65,6 +67,7 @@ export function limparFiltrosCursos(filtros: FiltrosCursosParams): FiltrosCursos
   if (filtros.uf) limpos.uf = filtros.uf
   if (filtros.cidade) limpos.cidade = filtros.cidade
   if (filtros.ordem && filtros.ordem !== Ordem_padrao_cursos) limpos.ordem = filtros.ordem
+  if (filtros.universidade) limpos.universidade = filtros.universidade
 
   return limpos
 }
