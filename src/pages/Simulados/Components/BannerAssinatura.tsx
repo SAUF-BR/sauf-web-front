@@ -1,4 +1,6 @@
+import { useNavigate } from 'react-router-dom'
 import { Button } from '../../../components/ui/Botao/Botao'
+import { ROTAS } from '../../../routes/paths'
 import type { Plano } from '../Conteudo'
 import styles from './BannerAssinatura.module.scss'
 import { CartaoPlano } from './CartaoPlano'
@@ -8,6 +10,8 @@ type BannerAssinaturaProps = {
 }
 
 export function BannerAssinatura({ planos }: BannerAssinaturaProps) {
+  const navigate = useNavigate()
+
   return (
     <section className={styles.banner} aria-labelledby="banner-assinatura">
       <div className={styles.topo}>
@@ -22,7 +26,7 @@ export function BannerAssinatura({ planos }: BannerAssinaturaProps) {
           </p>
         </div>
 
-        <Button>Escolher um plano</Button>
+        <Button onClick={() => navigate(ROTAS.perfilAssinatura)}>Escolher um plano</Button>
       </div>
 
       <ul className={styles.planos}>

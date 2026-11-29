@@ -1,6 +1,8 @@
+import { useNavigate } from 'react-router-dom'
 import { Button } from '../../../components/ui/Botao/Botao'
 import { Tag } from '../../../components/ui/Tag/Tag'
 import { formatarMoeda } from '../../../lib/utils'
+import { ROTAS } from '../../../routes/paths'
 import styles from './HeroSimulados.module.scss'
 
 type HeroSimuladosProps = {
@@ -8,6 +10,8 @@ type HeroSimuladosProps = {
 }
 
 export function HeroSimulados({ precoInicial }: HeroSimuladosProps) {
+  const navigate = useNavigate()
+
   return (
     <div className={styles.hero}>
       <div className={styles.selo}>
@@ -27,7 +31,7 @@ export function HeroSimulados({ precoInicial }: HeroSimuladosProps) {
         errou por categoria e acompanhe seu progresso ao longo dos meses.
       </p>
 
-      <Button className={styles.cta}>
+      <Button className={styles.cta} onClick={() => navigate(ROTAS.perfilAssinatura)}>
         Assinar para acessar
       </Button>
     </div>
