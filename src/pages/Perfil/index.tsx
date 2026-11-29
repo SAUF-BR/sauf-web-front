@@ -1,3 +1,4 @@
+import { Carregando } from '../../components/ui/Carregando/Carregando'
 import { useUsuarioAtual } from '../../features/auth'
 import { ErroConta } from '../../features/auth/components/ErroConta/ErroConta'
 import { PerfilLogado } from './components/PerfilLogado/PerfilLogado'
@@ -10,7 +11,11 @@ export default function Perfil() {
   // Enquanto carrega não dá para saber se a pessoa entrou; sem isso a tela
   // "piscaria" como visitante
   if (isPending) {
-    return <main className={styles.carregando} aria-busy="true" />
+    return (
+      <main className={styles.carregando}>
+        <Carregando mensagem="Carregando sua conta…" atraso />
+      </main>
+    )
   }
 
   // Falha ao consultar a conta (conexão ou servidor): avisa em vez de mostrar como visitante

@@ -60,7 +60,13 @@ export function EstadoConsulta<const T extends readonly Consulta[]>({
 
   if (consultas.some((consulta) => consulta.isPending)) {
     return carregando ?? (
-      <Carregando mensagem={mensagemCarregando} compacto={compacto} className={className} />
+      // Na área da página, só aparece depois de um instante (respostas rápidas não piscam)
+      <Carregando
+        mensagem={mensagemCarregando}
+        compacto={compacto}
+        atraso={!compacto}
+        className={className}
+      />
     )
   }
 
