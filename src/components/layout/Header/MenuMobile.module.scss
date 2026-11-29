@@ -1,0 +1,220 @@
+@use '../../../styles/variables' as *;
+@use '../../../styles/mixins' as *;
+
+// Só onde a lista do header some (abaixo do desktop)
+.botao {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin-left: -$spacing-sm;
+  // O gap do header é largo para os links do desktop; aqui o botão encosta no logo
+  margin-right: -$spacing-sm;
+  padding: 0;
+  font-size: 1.5rem;
+  color: $color-white;
+  background: transparent;
+  border: none;
+  border-radius: $radius-full;
+  cursor: pointer;
+
+  &:hover {
+    background: rgba($color-white, 0.08);
+  }
+
+  &:focus-visible {
+    @include focus-ring($color-yellow);
+  }
+
+  @media (min-width: $breakpoint-lg) {
+    display: none;
+  }
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba($color-blue-primary, 0.45);
+
+  &[data-entering] {
+    animation: aparecer 0.15s ease-out;
+  }
+
+  &[data-exiting] {
+    animation: aparecer 0.15s ease-in reverse;
+  }
+}
+
+.painel {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: min(20rem, 85vw);
+  overflow-y: auto;
+  background: $color-blue-primary;
+  box-shadow: 12px 0 40px rgba($color-blue-primary, 0.3);
+  overscroll-behavior: contain;
+
+  &[data-entering] {
+    animation: entrar 0.2s ease-out;
+  }
+
+  &[data-exiting] {
+    animation: entrar 0.15s ease-in reverse;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .overlay,
+  .painel {
+    &[data-entering],
+    &[data-exiting] {
+      animation: none;
+    }
+  }
+}
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes entrar {
+  from {
+    transform: translateX(-100%);
+  }
+}
+
+.dialog {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  color: $color-white;
+  outline: none;
+}
+
+.topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: $header-height;
+  padding: 0 $spacing-sm 0 $spacing-md;
+  border-bottom: 1px solid rgba($color-white, 0.12);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  text-decoration: none;
+  border-radius: $radius-sm;
+
+  &:focus-visible {
+    @include focus-ring($color-yellow);
+  }
+}
+
+.fechar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  font-size: 1.375rem;
+  color: $color-white;
+  background: transparent;
+  border: none;
+  border-radius: $radius-full;
+  cursor: pointer;
+
+  &:hover {
+    background: rgba($color-white, 0.08);
+  }
+
+  &:focus-visible {
+    @include focus-ring($color-yellow);
+  }
+}
+
+.oculto {
+  @include visually-hidden;
+}
+
+.secao {
+  padding: $spacing-md $spacing-sm;
+}
+
+.conta {
+  margin-top: auto;
+  border-top: 1px solid rgba($color-white, 0.12);
+}
+
+.lista {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
+  width: 100%;
+  min-height: 2.75rem;
+  padding: $spacing-sm $spacing-md;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  color: rgba($color-white, 0.85);
+  text-align: left;
+  text-decoration: none;
+  background: transparent;
+  border: none;
+  border-radius: $radius-md;
+  cursor: pointer;
+
+  &:hover {
+    color: $color-white;
+    background: rgba($color-white, 0.08);
+  }
+
+  &:focus-visible {
+    @include focus-ring($color-yellow);
+  }
+
+  &:disabled {
+    cursor: wait;
+  }
+}
+
+// Mesmo destaque do header: amarelo marca a página atual
+.ativo {
+  color: $color-white;
+  background: rgba($color-white, 0.1);
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: $spacing-sm;
+    bottom: $spacing-sm;
+    left: 0;
+    width: 3px;
+    background: $color-yellow;
+    border-radius: $radius-full;
+  }
+}
+
+.icone {
+  flex-shrink: 0;
+  color: $color-yellow;
+}

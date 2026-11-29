@@ -9,6 +9,7 @@ import { ROTAS } from '../../../routes/paths'
 import { Logo } from '../../logo/Logo'
 import { Avatar } from '../../ui/Avatar/Avatar'
 
+import { MenuMobile } from './MenuMobile'
 import { ITENS_NAVEGACAO } from './navegacao'
 import styles from './Header.module.scss'
 
@@ -32,6 +33,8 @@ export function Header() {
   return (
     <header className={styles.header}>
       <div className={styles.conteudo}>
+        <MenuMobile />
+
         <Link to={ROTAS.inicio} className={styles.logo} aria-label="SAUF.BR — página inicial">
           <Logo variant="clara" />
         </Link>
@@ -39,7 +42,7 @@ export function Header() {
         <nav aria-label="Navegação principal" className={styles.nav}>
           <ul className={styles.navLista}>
             {ITENS_NAVEGACAO.map((item) => (
-              <li key={item.para} className={item.soDesktop ? styles.soDesktop : undefined}>
+              <li key={item.para}>
                 <NavLink
                   to={item.para}
                   end={item.exato}

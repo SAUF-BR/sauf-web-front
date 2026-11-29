@@ -34,8 +34,9 @@
 .nav {
   display: none;
 
-  // Tablet: se os itens não couberem, a lista rola de lado em vez de quebrar o header
-  @media (min-width: $breakpoint-md) {
+  // Abaixo do desktop a navegação fica no menu lateral (MenuMobile). Se os itens não couberem,
+  // a lista rola de lado em vez de quebrar o header
+  @media (min-width: $breakpoint-lg) {
     display: block;
     min-width: 0;
     overflow-x: auto;
@@ -91,12 +92,6 @@
   &:focus-visible {
     @include focus-ring($color-yellow);
     border-radius: $radius-sm;
-  }
-}
-
-.soDesktop {
-  @media (max-width: #{$breakpoint-lg - 1px}) {
-    display: none;
   }
 }
 
