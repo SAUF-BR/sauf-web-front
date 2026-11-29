@@ -39,6 +39,7 @@
 .chip {
   display: inline-flex;
   align-items: center;
+  text-align: left;
   gap: $spacing-sm;
   padding: $spacing-sm $spacing-md;
   font-size: 0.9375rem;
@@ -79,40 +80,166 @@
   gap: $spacing-sm;
 }
 
-.seletor {
-  position: relative;
+.campoEmLinha {
+  display: inline-flex;
+  align-items: center;
+  gap: $spacing-sm;
+  min-width: 0;
+
+  .rotulo {
+    font-size: 0.875rem;
+    font-weight: 500;
+    letter-spacing: 0;
+    text-transform: none;
+    white-space: nowrap;
+  }
+
+  .gatilho {
+    width: auto;
+    min-width: 11rem;
+    height: 2.5rem;
+  }
 }
 
-.select {
+.gatilho {
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
   width: 100%;
   height: 2.75rem;
-  padding: 0 2.5rem 0 $spacing-md;
+  padding: 0 $spacing-md;
   font: inherit;
   color: $color-blue-primary;
+  text-align: left;
   background: $color-surface;
   border: 1px solid $color-border-light;
   border-radius: $radius-md;
-  appearance: none;
   cursor: pointer;
+  transition: border-color 0.15s;
 
-  &:focus-visible {
+  &[data-hovered] {
+    border-color: $color-grey;
+  }
+
+  &[data-pressed],
+  [data-open] > & {
+    border-color: $color-green;
+  }
+
+  &[data-focus-visible] {
     border-color: $color-green;
     @include focus-ring;
   }
 
-  &:disabled {
+  &[data-disabled] {
     color: $color-text-secondary;
+    background: $color-fundo-lateral;
     cursor: not-allowed;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
   }
 }
 
+.valor {
+  flex: 1;
+  min-width: 0;
+  @include truncate;
+}
+
 .seta {
-  position: absolute;
-  top: 50%;
-  right: $spacing-md;
-  transform: translateY(-50%);
+  flex-shrink: 0;
   color: $color-text-secondary;
-  pointer-events: none;
+  transition: transform 0.15s;
+
+  [data-open] & {
+    transform: rotate(180deg);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+.popover {
+  width: var(--trigger-width);
+  min-width: 12rem;
+  max-width: calc(100vw - #{$spacing-lg * 2});
+  max-height: min(20rem, var(--visual-viewport-height, 60vh));
+  overflow-y: auto;
+  background: $color-surface;
+  border: 1px solid $color-border-light;
+  border-radius: $radius-md;
+  box-shadow: 0 10px 30px rgba($color-blue-primary, 0.14);
+  overscroll-behavior: contain;
+
+  &[data-entering] {
+    animation: abrir 0.12s ease-out;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &[data-entering] {
+      animation: none;
+    }
+  }
+}
+
+.lista {
+  display: flex;
+  flex-direction: column;
+  padding: $spacing-xs;
+  outline: none;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
+  min-height: 2.5rem;
+  padding: $spacing-sm $spacing-md;
+  font-size: 0.9375rem;
+  color: $color-blue-primary;
+  border-radius: $radius-sm;
+  outline: none;
+  cursor: pointer;
+
+  &[data-focused],
+  &[data-hovered] {
+    background: $color-green-soft;
+  }
+
+  &[data-focus-visible] {
+    box-shadow: inset 0 0 0 2px $color-green;
+  }
+
+  &[data-selected] {
+    font-weight: 700;
+    color: $color-green;
+  }
+}
+
+.itemRotulo {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.marca {
+  flex-shrink: 0;
+  color: $color-green;
+}
+
+@keyframes abrir {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .grupo {
@@ -241,7 +368,8 @@
 
   .cabecalho,
   .chips,
-  .linhaCampos {
+  .linhaCampos,
+  .painel > .campo {
     grid-column: 1 / -1;
   }
 }

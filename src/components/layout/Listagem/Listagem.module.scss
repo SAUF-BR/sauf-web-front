@@ -32,6 +32,8 @@ $fundo-lateral: color.mix($color-surface, $color-white, 60%);
 .corpoConteudo {
   @include container;
   display: grid;
+  // Sem o minmax, a coluna cresce até o texto mais largo da lateral e a tela vaza no celular
+  grid-template-columns: minmax(0, 1fr);
 
   @media (min-width: $breakpoint-lg) {
     grid-template-columns: 18.5rem minmax(0, 1fr);
@@ -72,6 +74,7 @@ $fundo-lateral: color.mix($color-surface, $color-white, 60%);
 
 .grade {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: $spacing-md;
 
   @media (min-width: $breakpoint-md) {
