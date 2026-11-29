@@ -142,6 +142,109 @@
   }
 }
 
+// Campo digitável (CampoSelectBusca): a caixa tem o visual do .gatilho
+.caixaBusca {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.entrada {
+  width: 100%;
+  height: 2.75rem;
+  padding: 0 4.5rem 0 $spacing-md;
+  font: inherit;
+  color: $color-blue-primary;
+  background: $color-surface;
+  border: 1px solid $color-border-light;
+  border-radius: $radius-md;
+  outline: none;
+  transition: border-color 0.15s;
+  text-overflow: ellipsis;
+
+  &::placeholder {
+    color: $color-text-secondary;
+    opacity: 1;
+  }
+
+  &[data-hovered] {
+    border-color: $color-grey;
+  }
+
+  &[data-focused] {
+    border-color: $color-green;
+  }
+
+  &[data-focus-visible] {
+    @include focus-ring;
+  }
+
+  &[data-disabled] {
+    color: $color-text-secondary;
+    background: $color-fundo-lateral;
+    cursor: not-allowed;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+.limparCampo,
+.abrir {
+  position: absolute;
+  top: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  color: $color-text-secondary;
+  background: none;
+  border: none;
+  border-radius: $radius-full;
+  transform: translateY(-50%);
+  cursor: pointer;
+
+  &:hover,
+  &[data-hovered] {
+    color: $color-blue-primary;
+    background: $color-green-soft;
+  }
+
+  &:focus-visible,
+  &[data-focus-visible] {
+    @include focus-ring;
+  }
+
+  &[data-disabled] {
+    cursor: not-allowed;
+    background: none;
+  }
+}
+
+.abrir {
+  right: $spacing-xs;
+}
+
+.limparCampo {
+  right: 2.25rem;
+}
+
+.semResultados {
+  margin: 0;
+  padding: $spacing-sm $spacing-md;
+  font-size: 0.9375rem;
+  color: $color-text-secondary;
+}
+
+.erroCampo {
+  margin: 0;
+  font-size: 0.875rem;
+  color: $color-error;
+}
+
 .valor {
   flex: 1;
   min-width: 0;
