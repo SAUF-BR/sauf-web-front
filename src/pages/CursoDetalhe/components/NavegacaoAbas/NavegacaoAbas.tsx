@@ -11,7 +11,7 @@ interface NavegacaoAbasProps {
 
 const abas: { id: AbaCurso; titulo: string }[] = [
   { id: 'visao-geral', titulo: 'Visão geral' },
-  { id: 'mercado-salarios', titulo: 'Mercado e salários' },
+  // "Mercado e salários" fica fora do MVP (D-40 da API): os dados ainda são de exemplo
   { id: 'cursos-parecidos', titulo: 'Cursos parecidos' },
 ]
 
