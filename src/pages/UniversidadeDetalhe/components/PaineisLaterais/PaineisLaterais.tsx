@@ -1,5 +1,4 @@
 import { Check, Minus } from 'lucide-react'
-import { Imagem } from '../../../../components/ui/Imagem/Imagem'
 import type {
   EnderecoSede,
   FormaIngresso,
@@ -52,30 +51,26 @@ export function PainelOndeFica({ nome, endereco }: PainelOndeFicaProps) {
   const linkMapa = `https://www.google.com/maps/search/?${new URLSearchParams({ api: '1', query: busca })}`
 
   return (
-    <section className={styles.painel} aria-labelledby="painel-onde-fica">
-      <Imagem src={null} alt="Mapa do campus" rotuloPlaceholder="mapa do campus" className={styles.mapa} />
+    <section className={`${styles.painel} ${styles.corpo}`} aria-labelledby="painel-onde-fica">
+      <h2 id="painel-onde-fica" className={styles.titulo}>
+        Onde fica
+      </h2>
 
-      <div className={styles.corpo}>
-        <h2 id="painel-onde-fica" className={styles.titulo}>
-          Onde fica
-        </h2>
+      <address className={styles.endereco}>
+        {rua && (
+          <>
+            {rua}
+            <br />
+          </>
+        )}
+        {cidade}, {uf}
+        {cep && ` · CEP ${formatarCep(cep)}`}
+      </address>
 
-        <address className={styles.endereco}>
-          {rua && (
-            <>
-              {rua}
-              <br />
-            </>
-          )}
-          {cidade}, {uf}
-          {cep && ` · CEP ${formatarCep(cep)}`}
-        </address>
-
-        <div className={styles.rodape}>
-          <a href={linkMapa} target="_blank" rel="noreferrer" className={styles.link}>
-            Abrir no mapa ›
-          </a>
-        </div>
+      <div className={styles.rodape}>
+        <a href={linkMapa} target="_blank" rel="noreferrer" className={styles.link}>
+          Abrir no mapa ›
+        </a>
       </div>
     </section>
   )
