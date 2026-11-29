@@ -1,10 +1,6 @@
 import { Link } from 'react-router-dom'
 import { CursoCard, useCursosPorArea } from '../../../../features/cursos'
-import {
-  BotaoFavorito,
-  useAlternarCursoFavorito,
-  useCursosFavoritosIds,
-} from '../../../../features/favoritos'
+import { FavoritarCurso } from '../../../../features/favoritos'
 import { ROTAS } from '../../../../routes/paths'
 import styles from './CursosRecomendados.module.scss'
 
@@ -14,8 +10,6 @@ type CursosRecomendadosProps = {
 
 export function CursosRecomendados({ area }: CursosRecomendadosProps) {
   const { data } = useCursosPorArea(area)
-  const { data: favoritosIds } = useCursosFavoritosIds()
-  const alternarFavorito = useAlternarCursoFavorito()
 
   return (
     <section aria-labelledby="cursos-recomendados">
@@ -35,27 +29,11 @@ export function CursosRecomendados({ area }: CursosRecomendadosProps) {
       </div>
 
       <ul className={styles.grade}>
-        {data?.cursos.map((curso) => {
-          const favorito = favoritosIds?.has(curso.id) ?? false
-
-          return (
-            <li key={curso.id}>
-              <CursoCard
-                curso={curso}
-                acao={
-                  <BotaoFavorito
-                    ativo={favorito}
-                    nomeItem={curso.nome}
-                    disabled={alternarFavorito.isPending}
-                    onAlternar={() =>
-                      alternarFavorito.mutate({ cursoId: curso.id, favoritar: !favorito })
-                    }
-                  />
-                }
-              />
-            </li>
-          )
-        })}
+        {data?.cursos.map((curso) => (
+          <li key={curso.id}>
+            <CursoCard curso={curso} acao={<FavoritarCurso curso={curso} />} />
+          </li>
+        ))}
       </ul>
     </section>
   )

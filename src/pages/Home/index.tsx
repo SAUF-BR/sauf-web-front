@@ -4,11 +4,7 @@ import { EstadoConsulta } from '../../components/ui/EstadoConsulta/EstadoConsult
 import { useUsuarioAtual } from '../../features/auth'
 import { useProximosPrazos } from '../../features/calendario'
 import { CursoCard, useCursosRecomendados, useTotalCursos } from '../../features/cursos'
-import {
-  BotaoFavorito,
-  useAlternarCursoFavorito,
-  useCursosFavoritosIds,
-} from '../../features/favoritos'
+import { FavoritarCurso } from '../../features/favoritos'
 import { UniversidadeCard, useUniversidadesEmDestaque } from '../../features/universidades'
 import { obterPrimeiroNome } from '../../lib/utils'
 import { ROTAS } from '../../routes/paths'
@@ -24,8 +20,6 @@ export default function Home() {
   const consultaPrazos = useProximosPrazos()
   const { data: totalCursos } = useTotalCursos()
   const consultaCursos = useCursosRecomendados()
-  const { data: favoritosIds } = useCursosFavoritosIds({ enabled: !!usuario })
-  const alternarFavorito = useAlternarCursoFavorito()
   const consultaUniversidades = useUniversidadesEmDestaque()
   const universidades = consultaUniversidades.data
 
@@ -59,29 +53,11 @@ export default function Home() {
           >
             {([cursosRecomendados]) => (
               <ul className={styles.gradeCursos}>
-                {cursosRecomendados.map((curso) => {
-                  const favorito = favoritosIds?.has(curso.id) ?? false
-
-                  return (
-                    <li key={curso.id}>
-                      <CursoCard
-                        curso={curso}
-                        acao={
-                          usuario && (
-                            <BotaoFavorito
-                              ativo={favorito}
-                              nomeItem={curso.nome}
-                              disabled={alternarFavorito.isPending}
-                              onAlternar={() =>
-                                alternarFavorito.mutate({ cursoId: curso.id, favoritar: !favorito })
-                              }
-                            />
-                          )
-                        }
-                      />
-                    </li>
-                  )
-                })}
+                {cursosRecomendados.map((curso) => (
+                  <li key={curso.id}>
+                    <CursoCard curso={curso} acao={<FavoritarCurso curso={curso} />} />
+                  </li>
+                ))}
               </ul>
             )}
           </EstadoConsulta>

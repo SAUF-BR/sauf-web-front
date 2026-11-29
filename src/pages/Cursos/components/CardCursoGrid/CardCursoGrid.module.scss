@@ -53,6 +53,11 @@ img.imagem {
   color: $color-text-secondary;
 }
 
+.favorito {
+  flex-shrink: 0;
+  margin: -$spacing-xs (-$spacing-xs) 0 0;
+}
+
 .badges {
   display: flex;
   flex-wrap: wrap;

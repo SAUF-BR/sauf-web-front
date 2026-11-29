@@ -3,6 +3,7 @@ import { Card } from '../../../../components/ui/Card/Card'
 import { Imagem } from '../../../../components/ui/Imagem/Imagem'
 import { Tag } from '../../../../components/ui/Tag/Tag'
 import { formatarDuracao, ROTULO_MODALIDADE, type Curso } from '../../../../features/cursos'
+import { FavoritarCurso } from '../../../../features/favoritos'
 import { formatarInteiro, formatarNumero } from '../../../../lib/utils'
 import { ROTAS } from '../../../../routes/paths'
 import styles from './CardCursoGrid.module.scss'
@@ -29,6 +30,8 @@ export function CardCursoGrid({ curso }: CardCursoGridProps) {
           </h3>
           <p className={styles.area}>{curso.area}</p>
         </div>
+
+        <FavoritarCurso curso={curso} className={styles.favorito} />
       </div>
 
       <ul className={styles.badges} aria-label="Características do curso">

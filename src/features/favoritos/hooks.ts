@@ -51,10 +51,23 @@ function useLimparErroDepois({ isError, reset }: { isError: boolean; reset: () =
   }, [isError, reset])
 }
 
-export function useCursosFavoritos() {
+export function useCursosFavoritos({ enabled = true } = {}) {
   return useQuery({
     queryKey: favoritosKeys.cursos(),
     queryFn: getCursosFavoritos,
+    enabled,
+  })
+}
+
+// Ids dos cursos com pelo menos uma oferta favoritada: pinta o coração dos cards de curso (D-114)
+export function useCursosComOfertaFavorita() {
+  const { data: usuario } = useUsuarioAtual()
+
+  return useQuery({
+    queryKey: favoritosKeys.cursos(),
+    queryFn: getCursosFavoritos,
+    select: (ofertas) => new Set(ofertas.map((oferta) => oferta.curso.id)),
+    enabled: Boolean(usuario),
   })
 }
 
@@ -233,13 +246,14 @@ export function useFavoritarOferta() {
     return logado && (ids.data?.has(ofertaId) ?? false)
   }
 
-  function alternarFavorita(ofertaId: string) {
+  // Com a oferta, ela entra na lista de favoritos na hora (o coração do card do curso já pinta)
+  function alternarFavorita(ofertaId: string, oferta?: CursoFavoritoApi) {
     if (!logado) {
       navigate(ROTAS.login, { state: { de: location } })
       return
     }
 
-    alternar.mutate({ cursoId: ofertaId, favoritar: !ehFavorita(ofertaId) })
+    alternar.mutate({ cursoId: ofertaId, favoritar: !ehFavorita(ofertaId), curso: oferta })
   }
 
   // O coração da oferta que está sendo salva ou removida fica travado até a API responder

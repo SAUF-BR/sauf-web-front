@@ -68,8 +68,8 @@ export function CardOferta({
           <BotaoFavorito
             ativo={favorita}
             nomeItem={nomeAcessivel}
-            onAlternar={onAlternarFavorita}
-            disabled={alternandoFavorita}
+            // Sem disabled enquanto salva: o botão desabilitado perderia o foco do teclado
+            onAlternar={() => !alternandoFavorita && onAlternarFavorita()}
             className={styles.favorito}
           />
         </header>
