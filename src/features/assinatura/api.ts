@@ -3,9 +3,6 @@ import { endpoints } from '../../lib/api/endpoints'
 import type { PlanoAssinatura } from '../../types'
 import type { Assinatura, Plano } from './types'
 
-// TODO (P-14): assinar e trocar de plano ainda não passam pela API de pagamento;
-// por enquanto o backend trata a escolha como pagamento confirmado.
-
 export async function getPlanos(): Promise<Plano[]> {
   const { data } = await apiClient.get<Plano[]>(endpoints.assinatura.planos)
   return data
@@ -17,8 +14,16 @@ export async function getAssinaturaAtual(): Promise<Assinatura | null> {
   return data || null
 }
 
-export async function trocarPlano(plano: PlanoAssinatura): Promise<void> {
-  await apiClient.put(endpoints.assinatura.atual, { plano })
+/** Assinar/trocar de plano agora passa pelo Stripe (ADR-BE-014 / D-79): o PUT antigo responde 409. */
+export async function criarCheckoutAssinatura(
+  plano: PlanoAssinatura,
+  aceiteTermo: boolean,
+): Promise<{ url: string }> {
+  const { data } = await apiClient.post<{ url: string }>(endpoints.assinatura.checkout, {
+    plano,
+    aceiteTermo,
+  })
+  return data
 }
 
 export async function cancelarAssinatura(): Promise<void> {
