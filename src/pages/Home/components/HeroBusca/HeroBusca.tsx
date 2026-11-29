@@ -24,8 +24,8 @@ export function HeroBusca({ primeiroNome }: HeroBuscaProps) {
 
       <div className={styles.busca}>
         <BarraBusca
-          rotulo="Buscar cursos, universidades ou formas de ingresso"
-          placeholder="Busque um curso, universidade ou forma de ingresso"
+          rotulo="Buscar cursos"
+          placeholder="Busque um curso, como Medicina ou Direito"
           onBuscar={handleBuscar}
         />
       </div>

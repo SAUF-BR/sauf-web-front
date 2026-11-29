@@ -8,7 +8,7 @@ export const ROTAS = {
   cadastro: '/cadastro',
   esqueciSenha: '/esqueci-senha',
   cursos: '/cursos',
-  // TODO: apontar para a busca geral (cursos, universidades e formas de ingresso) quando existir
+  // A busca da Home procura só cursos (o texto do campo avisa)
   busca: (termo: string) => `/cursos?${new URLSearchParams({ busca: termo })}`,
   cursoDetalhe: (cursoId: string) => `/cursos/${cursoId}`,
   universidades: '/universidades',
