@@ -2,16 +2,12 @@
 import { useQuery } from '@tanstack/react-query'
 import {
   getAreas,
+  getCurso,
   getCursosListagem,
   getCursosPorArea,
   getCursosRecomendados,
   getTotalCursos,
 } from './api'
-import {
-  cursosListagemMock,
-  cursosRecomendadosMock,
-} from './mocks'
-
 import type { FiltrosCursosParams } from './api'
 export const cursosKeys = {
   all: ['cursos'] as const,
@@ -56,18 +52,9 @@ export function useCursosPorArea(area: string | undefined) {
 export function useCurso(cursoId: string | undefined) {
   return useQuery({
     queryKey: [...cursosKeys.all, 'detalhe', cursoId],
-    queryFn: () => {
-      const cursos = [...cursosListagemMock, ...cursosRecomendadosMock]
-
-      const curso = cursos.find((item) => item.id === cursoId)
-
-      if (!curso) {
-        throw new Error('Curso não encontrado')
-      }
-
-      return curso
-    },
+    queryFn: () => getCurso(cursoId ?? ''),
     enabled: !!cursoId,
+    staleTime: 5 * 60 * 1000,
   })
 }
 

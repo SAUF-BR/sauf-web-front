@@ -68,10 +68,6 @@ export function CursosParecidos({ curso }: CursosParecidosProps) {
   }, [cursosParecidos.length])
 
   useEffect(() => {
-    setIndiceAtual(0)
-  }, [curso.id])
-
-  useEffect(() => {
     if (maxIndice === 0 || passo === 0) return
 
     const intervalo = window.setInterval(() => {

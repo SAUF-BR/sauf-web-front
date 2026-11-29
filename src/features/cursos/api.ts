@@ -57,6 +57,11 @@ export async function getCursosListagem(
   return { ...data, content: data.content.map(paraCurso) }
 }
 
+export async function getCurso(id: string): Promise<Curso> {
+  const { data } = await apiClient.get<CursoApi>(endpoints.cursos.detalhe(id))
+  return paraCurso(data)
+}
+
 function paraCurso(item: CursoApi): Curso {
   return {
     id: item.id,

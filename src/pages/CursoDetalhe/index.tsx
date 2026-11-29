@@ -1,7 +1,11 @@
 
 import { useState } from 'react'
-import { useParams } from 'react-router-dom'
+import { Link, useParams } from 'react-router-dom'
+import { Carregando } from '../../components/ui/Carregando/Carregando'
+import { EstadoErro } from '../../components/ui/EstadoErro/EstadoErro'
 import { useCurso } from '../../features/cursos/hooks'
+import { ehCursoNaoEncontrado } from '../../features/cursos/utils'
+import { ROTAS } from '../../routes/paths'
 import { CursoDetalheHeader } from './components/CursoDetalheHeader/CursoDetalheHeader'
 import {
   NavegacaoAbas,
@@ -16,21 +20,37 @@ export default function CursoDetalhe() {
   const { cursoId } = useParams<{ cursoId: string }>()
   const [abaAtiva, setAbaAtiva] = useState<AbaCurso>('visao-geral')
 
-  const { data: curso, isLoading, isError } = useCurso(cursoId)
+  const consulta = useCurso(cursoId)
+  const curso = consulta.data
+  const naoEncontrado = !cursoId || ehCursoNaoEncontrado(consulta.error)
 
-  if (isLoading) {
+  if (consulta.isPending && !naoEncontrado) {
     return (
-      <main className={styles.page}>
-        <p>Carregando curso...</p>
+      <main className={styles.estado} aria-busy="true">
+        <Carregando mensagem="Carregando curso…" />
       </main>
     )
   }
 
-  if (isError || !curso) {
+  if (consulta.isError && !naoEncontrado) {
     return (
-      <main className={styles.page}>
-        <h1>Curso não encontrado</h1>
-        <p>Não encontramos um curso com esse identificador.</p>
+      <main className={styles.estado}>
+        <EstadoErro
+          titulo="Não foi possível carregar o curso"
+          descricao={consulta.error.message}
+          onTentarDeNovo={() => void consulta.refetch()}
+          tentando={consulta.isFetching}
+        />
+      </main>
+    )
+  }
+
+  if (naoEncontrado || !curso) {
+    return (
+      <main className={styles.estado}>
+        <h1 className={styles.tituloEstado}>Curso não encontrado</h1>
+        <p>Não encontramos esse curso. Ele pode ter sido removido ou o endereço está errado.</p>
+        <Link to={ROTAS.cursos}>Voltar para cursos</Link>
       </main>
     )
   }
@@ -53,7 +73,8 @@ export default function CursoDetalhe() {
           )}
 
           {abaAtiva === 'cursos-parecidos' && (
-            <CursosParecidos curso={curso} />
+            // key: trocar de curso recomeça o carrossel do início
+            <CursosParecidos key={curso.id} curso={curso} />
           )}
         </section>
       </div>

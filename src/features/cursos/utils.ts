@@ -1,3 +1,4 @@
+import { ErroApi } from '../../lib/api/erros'
 import { formatarNumero } from '../../lib/utils'
 import type { Curso, GrauAcademico, Modalidade } from './types'
 
@@ -90,4 +91,9 @@ export function obterAreaPrincipal(
   detalhes: Record<string, { areasAtuacao: string[] }>,
 ) {
   return detalhes[idCurso]?.areasAtuacao[0] ?? 'Não informado'
+}
+
+// 400 (id que não é UUID) ou 404: o endereço não leva a um curso
+export function ehCursoNaoEncontrado(erro: unknown) {
+  return erro instanceof ErroApi && (erro.status === 400 || erro.status === 404)
 }
