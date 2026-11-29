@@ -1,6 +1,6 @@
 @use 'sass:color';
-@use '../../../../styles/variables' as *;
-@use '../../../../styles/mixins' as *;
+@use '../../../styles/variables' as *;
+@use '../../../styles/mixins' as *;
 
 .painel {
   display: flex;
@@ -67,7 +67,7 @@
   color: $color-text-secondary;
 }
 
-.localizacao {
+.linhaCampos {
   display: flex;
   flex-direction: column;
   gap: $spacing-md;
@@ -223,7 +223,7 @@
 }
 
 @media (min-width: $breakpoint-sm) and (max-width: #{$breakpoint-lg - 1px}) {
-  .localizacao {
+  .linhaCampos {
     flex-direction: row;
 
     .campo {
@@ -241,7 +241,7 @@
 
   .cabecalho,
   .chips,
-  .localizacao {
+  .linhaCampos {
     grid-column: 1 / -1;
   }
 }

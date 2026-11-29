@@ -1,5 +1,5 @@
 
-import { useQuery } from '@tanstack/react-query'
+import { keepPreviousData, useInfiniteQuery, useQuery } from '@tanstack/react-query'
 import {
   getAreas,
   getCurso,
@@ -7,6 +7,7 @@ import {
   getCursosPorArea,
   getCursosRecomendados,
   getTotalCursos,
+  limparFiltrosCursos,
 } from './api'
 import type { FiltrosCursosParams } from './api'
 export const cursosKeys = {
@@ -17,13 +18,15 @@ export const cursosKeys = {
   porArea: (area: string) => [...cursosKeys.all, 'area', area] as const,
 }
 
-export function useCursosListagem(
-  page: number = 0,
-  filtros: FiltrosCursosParams = {},
-) {
-  return useQuery({
-    queryKey: [...cursosKeys.all, 'listagem', page, filtros],
-    queryFn: () => getCursosListagem(page, filtros),
+export function useCursos(filtros: FiltrosCursosParams) {
+  const limpos = limparFiltrosCursos(filtros)
+
+  return useInfiniteQuery({
+    queryKey: [...cursosKeys.listagem(), limpos],
+    queryFn: ({ pageParam }) => getCursosListagem(pageParam, limpos),
+    initialPageParam: 0,
+    getNextPageParam: (ultima) => (ultima.page + 1 < ultima.totalPages ? ultima.page + 1 : undefined),
+    placeholderData: keepPreviousData,
   })
 }
 

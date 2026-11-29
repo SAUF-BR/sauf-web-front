@@ -1,0 +1,126 @@
+@use 'sass:color';
+@use '../../../../styles/variables' as *;
+@use '../../../../styles/mixins' as *;
+
+// Mesmas medidas do CardUniversidadeGrid, para as duas listagens ficarem iguais
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-md;
+  padding: $spacing-md;
+  transition: border-color 0.15s, box-shadow 0.15s;
+
+  &:hover {
+    border-color: $color-grey;
+    box-shadow: 0 6px 20px rgba($color-blue-primary, 0.06);
+  }
+}
+
+.cabecalho {
+  display: flex;
+  align-items: flex-start;
+  gap: $spacing-md;
+}
+
+.imagem {
+  width: 3.125rem;
+  height: 3.125rem;
+  flex-shrink: 0;
+  border-radius: $radius-md;
+  overflow: hidden;
+}
+
+img.imagem {
+  object-fit: cover;
+}
+
+.info {
+  flex: 1;
+  min-width: 0;
+}
+
+.nome {
+  @include truncate;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  color: $color-blue-primary;
+}
+
+.area {
+  @include truncate;
+  margin-top: 2px;
+  font-size: 0.875rem;
+  color: $color-text-secondary;
+}
+
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacing-sm;
+}
+
+.numeros {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: $spacing-md;
+  margin-top: auto;
+  padding-top: $spacing-md;
+  border-top: 1px solid $color-border-light;
+}
+
+.numero {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.numeroRotulo {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: $color-text-secondary;
+}
+
+.numeroValor {
+  font-size: 1.0625rem;
+  font-weight: 800;
+  color: $color-blue-primary;
+}
+
+.botao {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 2.75rem;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: $color-white;
+  text-decoration: none;
+  background: $color-green;
+  border-radius: $radius-md;
+  transition: background-color 0.15s;
+
+  &:hover {
+    background: color.adjust($color-green, $lightness: -5%);
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+}
+
+@media (max-width: #{$breakpoint-sm - 1px}) {
+  .imagem {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+
+  .nome {
+    font-size: 1rem;
+  }
+
+  .area {
+    font-size: 0.8125rem;
+  }
+}

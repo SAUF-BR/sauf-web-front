@@ -39,6 +39,23 @@ export interface FiltrosCursosParams {
   cidade?: string
 }
 
+// Tira os filtros vazios: a mesma busca gera a mesma chave de cache e a URL fica limpa
+export function limparFiltrosCursos(filtros: FiltrosCursosParams): FiltrosCursosParams {
+  const limpos: FiltrosCursosParams = {}
+  const busca = filtros.busca?.trim()
+
+  if (busca) limpos.busca = busca
+  if (filtros.area) limpos.area = filtros.area
+  if (filtros.modalidade) limpos.modalidade = filtros.modalidade
+  if (filtros.grau) limpos.grau = filtros.grau
+  if (filtros.duracaoSemestres) limpos.duracaoSemestres = filtros.duracaoSemestres
+  if (filtros.notaCorteMax) limpos.notaCorteMax = filtros.notaCorteMax
+  if (filtros.uf) limpos.uf = filtros.uf
+  if (filtros.cidade) limpos.cidade = filtros.cidade
+
+  return limpos
+}
+
 export async function getCursosListagem(
   page: number = 0,
   filtros: FiltrosCursosParams = {},

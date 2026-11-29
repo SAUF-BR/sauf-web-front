@@ -11,7 +11,7 @@ import {
   obterCursosParecidos,
   obterAreaPrincipal,
 } from '../../../../features/cursos/utils'
-import { CursoListCard } from '../../../Cursos/components/CursoListCard/CursoListCard'
+import { CardCursoGrid } from '../../../Cursos/components/CardCursoGrid/CardCursoGrid'
 import styles from './CursosParecidos.module.scss'
 import { formatarNumero } from '../../../../lib/utils/formatadores'
 
@@ -130,7 +130,7 @@ export function CursosParecidos({ curso }: CursosParecidosProps) {
                     data-card-curso
                     key={cursoParecido.id}
                   >
-                    <CursoListCard curso={cursoParecido} />
+                    <CardCursoGrid curso={cursoParecido} />
                   </article>
                 ))}
               </div>

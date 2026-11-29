@@ -1,92 +1,110 @@
-
-import { useState } from 'react'
-import { useCursosListagem } from '../../features/cursos/hooks'
-import type { FiltrosCursosParams } from '../../features/cursos/api'
-import { CursoListCard } from './components/CursoListCard/CursoListCard'
-import styles from './index.module.scss'
-import { Titulo } from '../../components/ui/Titulo/Titulo'
-import { FiltrosCursos } from './components/FiltroCursos/FiltroCursos'
-import { Breadcrumb } from '../../components/ui/Breadcrumb/Breadcrumb'
+import {
+  BuscaListagem,
+  CabecalhoListagem,
+  GradeResultados,
+  Listagem,
+  ResultadoVazio,
+  RodapeResultados,
+  TotalDestaque,
+} from '../../components/layout/Listagem'
+import { Carregando } from '../../components/ui/Carregando/Carregando'
+import { EstadoErro } from '../../components/ui/EstadoErro/EstadoErro'
+import { formatarInteiro } from '../../lib/utils'
+import { CardCursoGrid } from './components/CardCursoGrid/CardCursoGrid'
+import { FiltrosCursos } from './components/FiltrosCursos/FiltrosCursos'
+import { useFiltrosCursos } from './useFiltrosCursos'
 
 export default function Cursos() {
-  const [paginaAtual, setPaginaAtual] = useState(0)
-  const [filtros, setFiltros] = useState<FiltrosCursosParams>({})
+  const listagem = useFiltrosCursos()
 
-  const { data, isLoading, isError } = useCursosListagem(
-    paginaAtual,
-    filtros,
-  )
+  function renderizarResultados() {
+    if (listagem.carregando) {
+      return <Carregando mensagem="Carregando cursos…" />
+    }
 
-  function aplicarFiltros(novosFiltros: FiltrosCursosParams) {
-    setFiltros(novosFiltros)
-    setPaginaAtual(0)
+    if (listagem.erro) {
+      return (
+        <EstadoErro
+          titulo="Não foi possível carregar os cursos"
+          descricao={listagem.mensagemErro}
+          onTentarDeNovo={listagem.tentarDeNovo}
+          tentando={listagem.tentando}
+        />
+      )
+    }
+
+    if (listagem.resultados.length === 0) {
+      return (
+        <ResultadoVazio>
+          Nenhum curso encontrado. Tente outro nome ou remova alguns filtros.
+        </ResultadoVazio>
+      )
+    }
+
+    return (
+      <>
+        <GradeResultados atualizando={listagem.atualizando}>
+          {listagem.resultados.map((curso) => (
+            <li key={curso.id}>
+              <CardCursoGrid curso={curso} />
+            </li>
+          ))}
+        </GradeResultados>
+
+        <RodapeResultados
+          mostrando={listagem.resultados.length}
+          total={listagem.totalResultados}
+          temMais={listagem.temMais}
+          carregandoMais={listagem.carregandoMais}
+          erroCarregarMais={listagem.erroCarregarMais}
+          mensagemErroCarregarMais="Não foi possível carregar mais cursos."
+          desabilitado={listagem.atualizando}
+          onCarregarMais={listagem.carregarMais}
+        />
+      </>
+    )
   }
 
   return (
-    <main className={styles.page}>
-      <header className={styles.pageHeader}>
-        <Breadcrumb
-          itens={[
-            { rotulo: 'Início', para: '/' },
-            { rotulo: 'Cursos' },
-          ]}
-        />
-
-        <Titulo
+    <Listagem
+      rotuloBusca="Busca de cursos"
+      rotuloResultados="Cursos encontrados"
+      cabecalho={
+        <CabecalhoListagem
           titulo="Cursos"
-          subtitulo={
-            isLoading
-              ? 'Carregando cursos...'
-              : `${data?.totalElements ?? 0} cursos encontrados`
+          contador={
+            <>
+              <TotalDestaque>{formatarInteiro(listagem.totalCursos)} cursos</TotalDestaque>
+              {listagem.filtrando && !listagem.carregando && (
+                <>
+                  {' · '}
+                  {formatarInteiro(listagem.totalResultados)} com a busca e os filtros
+                </>
+              )}
+            </>
           }
         />
-      </header>
-
-      <aside>
-        <FiltrosCursos onAplicar={aplicarFiltros} />
-      </aside>
-
-      <section className={styles.grid}>
-        {isLoading && <p>Carregando cursos...</p>}
-
-        {isError && (
-          <p>Não foi possível carregar os cursos. Tente novamente.</p>
-        )}
-
-        {data?.content.map((curso) => (
-          <CursoListCard key={curso.id} curso={curso} />
-        ))}
-
-        {!isLoading && !isError && data?.content.length === 0 && (
-          <p>Nenhum curso encontrado.</p>
-        )}
-      </section>
-
-      {data && data.totalPages > 1 && (
-        <nav className={styles.pagination} aria-label="Paginação dos cursos">
-          <button
-            type="button"
-            className={styles.paginationButton}
-            disabled={paginaAtual === 0 || isLoading}
-            onClick={() => setPaginaAtual((pagina) => pagina - 1)}
-          >
-            Anterior
-          </button>
-
-          <span className={styles.paginationInfo}>
-            Página {paginaAtual + 1} de {data.totalPages}
-          </span>
-
-          <button
-            type="button"
-            className={styles.paginationButton}
-            disabled={paginaAtual >= data.totalPages - 1 || isLoading}
-            onClick={() => setPaginaAtual((pagina) => pagina + 1)}
-          >
-            Próxima
-          </button>
-        </nav>
-      )}
-    </main>
+      }
+      busca={
+        <BuscaListagem
+          key={listagem.busca}
+          placeholder="Busque por nome do curso"
+          rotulo="Buscar curso por nome"
+          valorInicial={listagem.busca}
+          onBuscar={listagem.buscar}
+        />
+      }
+      filtros={
+        <FiltrosCursos
+          filtros={listagem.filtros}
+          areas={listagem.areas}
+          cidades={listagem.cidades}
+          onAtualizar={listagem.atualizar}
+          onLimpar={listagem.limpar}
+        />
+      }
+    >
+      {renderizarResultados()}
+    </Listagem>
   )
 }

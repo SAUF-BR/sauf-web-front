@@ -1,5 +1,6 @@
 import type { Modalidade } from '../../features/cursos'
 import type { TipoUniversidade } from '../../features/universidades'
+import type { Opcao } from '../../components/ui/Filtros'
 import { ESTADOS_BR, type UF } from '../../lib/utils'
 
 export type FiltroNotaMec = 'todas' | '4-5' | '3'
@@ -12,7 +13,7 @@ export type Filtros = {
   modalidades: Modalidade[]
 }
 
-export type Opcao<T extends string> = { valor: T; rotulo: string }
+export type { Opcao }
 
 export const Opcoes_categoria: Opcao<TipoUniversidade>[] = [
   { valor: 'publica', rotulo: 'Pública' },
