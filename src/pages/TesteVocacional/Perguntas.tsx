@@ -1,5 +1,8 @@
 import { useNavigate, useSearchParams } from 'react-router-dom'
+import { AvisoErro } from '../../components/ui/AvisoErro/AvisoErro'
 import { Card } from '../../components/ui/Card/Card'
+import { Carregando } from '../../components/ui/Carregando/Carregando'
+import { EstadoErro } from '../../components/ui/EstadoErro/EstadoErro'
 import {
   contarRespondidas,
   estimarMinutosRestantes,
@@ -24,15 +27,27 @@ export default function Perguntas() {
   const salvarResposta = useSalvarResposta()
   const finalizarTeste = useFinalizarTeste()
 
-  if (questionario.isPending || progresso.isPending) {
-    return <p className={styles.mensagem}>Carregando o teste…</p>
+  // Erro numa atualização em segundo plano não esconde o teste já na tela
+  if (questionario.isLoadingError || progresso.isLoadingError) {
+    const comErro = [questionario, progresso].filter((consulta) => consulta.isLoadingError)
+
+    return (
+      <main className={styles.mensagem}>
+        <EstadoErro
+          titulo="Não foi possível carregar o teste"
+          descricao={comErro[0].error?.message}
+          onTentarDeNovo={() => comErro.forEach((consulta) => void consulta.refetch())}
+          tentando={comErro.some((consulta) => consulta.isFetching)}
+        />
+      </main>
+    )
   }
 
-  if (questionario.isError || progresso.isError) {
+  if (questionario.isPending || progresso.isPending) {
     return (
-      <p className={styles.mensagem} role="alert">
-        Não foi possível carregar o teste. Tente novamente em instantes.
-      </p>
+      <main className={styles.mensagem}>
+        <Carregando mensagem="Carregando o teste…" atraso />
+      </main>
     )
   }
 
@@ -102,10 +117,13 @@ export default function Perguntas() {
             ))}
           </div>
 
+          {finalizarTeste.isError && <AvisoErro>{finalizarTeste.error.message}</AvisoErro>}
+
           <NavegacaoPergunta
             podeVoltar={numero > 1}
             podeAvancar={ultima ? podeConcluir : !!alternativaSelecionada}
             ultima={ultima}
+            concluindo={finalizarTeste.isPending}
             onAnterior={() => irPara(numero - 1)}
             onPular={pular}
             onProxima={ultima ? concluir : () => irPara(numero + 1)}

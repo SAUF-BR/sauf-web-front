@@ -1,5 +1,8 @@
 import { Navigate, useNavigate } from 'react-router-dom'
+import { AvisoErro } from '../../components/ui/AvisoErro/AvisoErro'
 import { Button } from '../../components/ui/Botao/Botao'
+import { Carregando } from '../../components/ui/Carregando/Carregando'
+import { EstadoErro } from '../../components/ui/EstadoErro/EstadoErro'
 import { ROTULO_AREA, useRefazerTeste, useResultadoTeste } from '../../features/testeVocacional'
 import { ROTAS } from '../../routes/paths'
 import { CursosRecomendados } from './components/CursosRecomendados/CursosRecomendados'
@@ -8,16 +11,27 @@ import styles from './Resultado.module.scss'
 
 export default function Resultado() {
   const navigate = useNavigate()
-  const { data: resultado, isPending, isError } = useResultadoTeste()
+  const { data: resultado, isPending, isLoadingError, error, refetch, isFetching } = useResultadoTeste()
   const refazer = useRefazerTeste()
 
-  if (isPending) return <p className={styles.mensagem}>Carregando seu resultado…</p>
-
-  if (isError) {
+  if (isPending) {
     return (
-      <p className={styles.mensagem} role="alert">
-        Não foi possível carregar o resultado. Tente novamente em instantes.
-      </p>
+      <main className={styles.mensagem}>
+        <Carregando mensagem="Carregando seu resultado…" atraso />
+      </main>
+    )
+  }
+
+  if (isLoadingError) {
+    return (
+      <main className={styles.mensagem}>
+        <EstadoErro
+          titulo="Não foi possível carregar o resultado"
+          descricao={error.message}
+          onTentarDeNovo={() => void refetch()}
+          tentando={isFetching}
+        />
+      </main>
     )
   }
 
@@ -46,10 +60,12 @@ export default function Resultado() {
 
             <div className={styles.acoes}>
               <Button onClick={() => navigate(ROTAS.busca(area))}>Ver cursos de {area}</Button>
-              <Button variant="outline" disabled={refazer.isPending} onClick={refazerTeste}>
+              <Button variant="outline" carregando={refazer.isPending} onClick={refazerTeste}>
                 Refazer o teste
               </Button>
             </div>
+
+            {refazer.isError && <AvisoErro>{refazer.error.message}</AvisoErro>}
           </div>
 
           <PainelAfinidades afinidades={resultado.afinidades} concluidoEm={resultado.concluidoEm} />

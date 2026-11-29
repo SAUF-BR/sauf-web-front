@@ -5,6 +5,8 @@ type NavegacaoPerguntaProps = {
   podeVoltar: boolean
   podeAvancar: boolean
   ultima: boolean
+  // "Ver resultado" enviando as respostas
+  concluindo?: boolean
   onAnterior: () => void
   onPular: () => void
   onProxima: () => void
@@ -14,6 +16,7 @@ export function NavegacaoPergunta({
   podeVoltar,
   podeAvancar,
   ultima,
+  concluindo = false,
   onAnterior,
   onPular,
   onProxima,
@@ -28,7 +31,7 @@ export function NavegacaoPergunta({
         <button type="button" className={styles.pular} onClick={onPular}>
           Pular pergunta
         </button>
-        <Button disabled={!podeAvancar} onClick={onProxima}>
+        <Button disabled={!podeAvancar} carregando={concluindo} onClick={onProxima}>
           {ultima ? 'Ver resultado' : 'Próxima'}&nbsp;<span aria-hidden="true">→</span>
         </Button>
       </div>
