@@ -75,6 +75,10 @@
   color: $color-text-secondary;
 }
 
+.somenteLeitor {
+  @include visually-hidden;
+}
+
 .nota {
   margin-top: $spacing-md;
   font-size: 0.875rem;

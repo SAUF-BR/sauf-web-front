@@ -1,5 +1,7 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import { Card } from '../../../../components/ui/Card/Card'
+import { Carregando } from '../../../../components/ui/Carregando/Carregando'
+import { EstadoErro } from '../../../../components/ui/EstadoErro/EstadoErro'
 import { useMarcarTodasComoLidas, useNotificacoes } from '../../hooks'
 import { contarNaoLidas } from '../../utils'
 import { NotificacaoItem } from '../NotificacaoItem/NotificacaoItem'
@@ -16,7 +18,8 @@ export function PainelNotificacoes({ id, onFechar }: PainelNotificacoesProps) {
   const tituloId = useId()
   const painelRef = useRef<HTMLDivElement>(null)
   const [mostrarTodas, setMostrarTodas] = useState(false)
-  const { data: notificacoes = [], isPending, isError } = useNotificacoes()
+  const { data: notificacoes = [], isPending, isLoadingError, error, refetch, isFetching } =
+    useNotificacoes()
   const marcarTodas = useMarcarTodasComoLidas()
 
   const naoLidas = contarNaoLidas(notificacoes)
@@ -28,13 +31,21 @@ export function PainelNotificacoes({ id, onFechar }: PainelNotificacoesProps) {
   }, [])
 
   function renderizarConteudo() {
-    if (isPending) return <p className={styles.mensagem}>Carregando notificações…</p>
+    if (isPending) {
+      return <Carregando mensagem="Carregando notificações…" compacto className={styles.estado} />
+    }
 
-    if (isError) {
+    // Erro numa atualização em segundo plano não esconde as notificações já na tela
+    if (isLoadingError) {
       return (
-        <p className={styles.mensagem} role="alert">
-          Não foi possível carregar as notificações.
-        </p>
+        <EstadoErro
+          titulo="Não foi possível carregar as notificações"
+          descricao={error.message}
+          onTentarDeNovo={() => void refetch()}
+          tentando={isFetching}
+          compacto
+          className={styles.estado}
+        />
       )
     }
 

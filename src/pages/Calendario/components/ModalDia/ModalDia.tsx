@@ -6,6 +6,7 @@ import {
   formatarPeriodo,
   type EventoCalendario,
 } from '../../../../features/calendario'
+import { Carregando } from '../../../../components/ui/Carregando/Carregando'
 import { cn } from '../../../../lib/utils'
 import styles from './ModalDia.module.scss'
 
@@ -81,7 +82,11 @@ export function ModalDia({
               </Heading>
 
               {carregando ? (
-                <p className={styles.vazio}>Carregando as datas…</p>
+                <Carregando
+                  mensagem="Carregando as datas…"
+                  compacto
+                  className={cn(styles.vazio, styles.carregando)}
+                />
               ) : eventos.length === 0 ? (
                 <p className={styles.vazio}>
                   Nada marcado para este dia. Use as setas para ver os dias vizinhos.

@@ -133,6 +133,10 @@
   }
 }
 
+.vazio.carregando {
+  justify-content: center;
+}
+
 .vazio {
   padding: $spacing-lg;
   font-size: 0.9375rem;

@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { Esqueleto } from '../../../../components/ui/Esqueleto/Esqueleto'
 import { usePrazosForma } from '../../../../features/formasIngresso/prazos'
 import type { FormaIngresso, PrazoComDatas, SituacaoPrazo } from '../../../../features/formasIngresso/types'
 import { formatarDataExtenso } from '../../../../lib/utils'
@@ -30,6 +31,11 @@ export function PrazosForma({ forma }: PrazosFormaProps) {
 
   return (
     <SecaoForma id="prazos" titulo="Prazos">
+      {carregando && (
+        <span role="status" className={styles.somenteLeitor}>
+          Carregando as datas…
+        </span>
+      )}
       <ol className={styles.prazos} aria-busy={carregando}>
         {prazos.map((prazo) => (
           <li key={prazo.titulo} className={`${styles.prazo} ${styles[prazo.situacao]}`}>
@@ -38,7 +44,11 @@ export function PrazosForma({ forma }: PrazosFormaProps) {
               <span className={styles.situacao}>{Rotulo_situacao[prazo.situacao]}</span>
             )}
             <strong className={styles.titulo}>{prazo.titulo}</strong>
-            <span className={styles.periodo}>{carregando ? 'Carregando…' : formatarPeriodo(prazo)}</span>
+            {carregando ? (
+              <Esqueleto largura="70%" altura="1.3125rem" />
+            ) : (
+              <span className={styles.periodo}>{formatarPeriodo(prazo)}</span>
+            )}
           </li>
         ))}
       </ol>
