@@ -13,8 +13,12 @@
   @include container;
   display: flex;
   align-items: center;
-  gap: $spacing-xl;
+  gap: $spacing-lg;
   height: $header-height;
+
+  @media (min-width: $breakpoint-xl) {
+    gap: $spacing-xl;
+  }
 }
 
 .logo {
@@ -30,23 +34,36 @@
 .nav {
   display: none;
 
+  // Tablet: se os itens não couberem, a lista rola de lado em vez de quebrar o header
   @media (min-width: $breakpoint-md) {
     display: block;
+    min-width: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
   }
 }
 
 .navLista {
   display: flex;
-  gap: $spacing-lg;
+  gap: $spacing-sm + $spacing-xs;
+
+  @media (min-width: $breakpoint-lg) {
+    gap: $spacing-md;
+  }
+
+  @media (min-width: $breakpoint-xl) {
+    gap: $spacing-lg;
+  }
 }
 
 .navLink {
   position: relative;
   display: inline-block;
   padding: $spacing-sm 0;
-  font-size: 0.9375rem;
+  font-size: 0.875rem;
   font-weight: 600;
   color: rgba($color-white, 0.8);
+  white-space: nowrap;
   text-decoration: none;
   transition: color 0.15s;
 
@@ -63,6 +80,10 @@
     transition: transform 0.15s;
   }
 
+  @media (min-width: $breakpoint-lg) {
+    font-size: 0.9375rem;
+  }
+
   &:hover {
     color: $color-white;
   }
@@ -70,6 +91,12 @@
   &:focus-visible {
     @include focus-ring($color-yellow);
     border-radius: $radius-sm;
+  }
+}
+
+.soDesktop {
+  @media (max-width: #{$breakpoint-lg - 1px}) {
+    display: none;
   }
 }
 

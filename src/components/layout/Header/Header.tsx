@@ -39,7 +39,7 @@ export function Header() {
         <nav aria-label="Navegação principal" className={styles.nav}>
           <ul className={styles.navLista}>
             {ITENS_NAVEGACAO.map((item) => (
-              <li key={item.para}>
+              <li key={item.para} className={item.soDesktop ? styles.soDesktop : undefined}>
                 <NavLink
                   to={item.para}
                   end={item.exato}
