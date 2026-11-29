@@ -1,4 +1,4 @@
-import { AreaCarregando, Esqueleto } from '../../../../compartilhados/Esqueleto/Esqueleto'
+import { AreaCarregando, Esqueleto } from '../../../../../../components/ui/Esqueleto/Esqueleto'
 import pagina from '../../index.module.scss'
 import styles from './EsqueletoQuestao.module.scss'
 

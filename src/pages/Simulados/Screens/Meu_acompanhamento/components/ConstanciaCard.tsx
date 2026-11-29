@@ -1,6 +1,6 @@
 import { Suspense } from 'react'
 import type { DadosAcompanhamento, Periodo } from '../../../../../features/simulados'
-import { Esqueleto } from '../../../compartilhados/Esqueleto/Esqueleto'
+import { Esqueleto } from '../../../../../components/ui/Esqueleto/Esqueleto'
 import { formatarDias } from '../../../compartilhados/conteudo'
 import { descreverBloco, rotuloBloco, Subtitulo_constancia } from '../conteudo'
 import { GraficoConstancia } from '../graficos'

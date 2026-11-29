@@ -48,3 +48,25 @@
 .fullWidth {
     width: 100%;
 }
+
+// Mesmo círculo do Carregando, no tamanho e na cor do texto do botão
+.indicador {
+    flex-shrink: 0;
+    width: 1em;
+    height: 1em;
+    margin-right: $spacing-sm;
+    border: 2px solid currentColor;
+    border-right-color: transparent;
+    border-radius: $radius-full;
+    animation: girar 0.8s linear infinite;
+
+    @media (prefers-reduced-motion: reduce) {
+        animation: none;
+    }
+}
+
+@keyframes girar {
+    to {
+        transform: rotate(360deg);
+    }
+}

@@ -27,6 +27,14 @@
   }
 }
 
+.atraso {
+  animation: aparecer 0.2s ease-out 0.3s both;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation-duration: 0.01s;
+  }
+}
+
 .circulo {
   width: 2.5rem;
   height: 2.5rem;
@@ -43,6 +51,16 @@
 
 .mensagem {
   font-size: 0.9375rem;
+}
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
 }
 
 @keyframes girar {

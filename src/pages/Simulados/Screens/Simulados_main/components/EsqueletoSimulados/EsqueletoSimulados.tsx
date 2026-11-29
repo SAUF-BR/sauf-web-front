@@ -2,7 +2,7 @@ import {
   AreaCarregando,
   CartaoEsqueleto,
   Esqueleto,
-} from '../../../../compartilhados/Esqueleto/Esqueleto'
+} from '../../../../../../components/ui/Esqueleto/Esqueleto'
 import styles from './EsqueletoSimulados.module.scss'
 
 const CARTOES_RESUMO = 4

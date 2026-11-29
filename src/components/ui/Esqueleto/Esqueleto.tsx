@@ -1,5 +1,5 @@
 import type { CSSProperties, ReactNode } from 'react'
-import { cn } from '../../../../lib/utils'
+import { cn } from '../../../lib/utils'
 import styles from './Esqueleto.module.scss'
 
 type EsqueletoProps = {

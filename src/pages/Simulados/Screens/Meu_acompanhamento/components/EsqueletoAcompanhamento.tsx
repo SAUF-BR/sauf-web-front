@@ -2,7 +2,7 @@ import {
   AreaCarregando,
   CartaoEsqueleto,
   Esqueleto,
-} from '../../../compartilhados/Esqueleto/Esqueleto'
+} from '../../../../../components/ui/Esqueleto/Esqueleto'
 import pagina from '../index.module.scss'
 
 export function EsqueletoAcompanhamento() {

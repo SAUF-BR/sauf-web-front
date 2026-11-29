@@ -1,16 +1,23 @@
-import type { ComponentProps } from 'react'
+import type { ComponentProps, ReactNode } from 'react'
 import styles from './Botao.module.scss'
 
 type ButtonProps = ComponentProps<'button'> & {
   variant?: 'primary' | 'outline'
   fullWidth?: boolean
+  // Ação em andamento: desabilita o botão e mostra o indicador ao lado do texto
+  carregando?: boolean
+  // Texto durante a ação (ex.: "Entrando…"); sem ele, o texto normal continua
+  textoCarregando?: ReactNode
 }
 
 export function Button({
   variant = 'primary',
   fullWidth = false,
+  carregando = false,
+  textoCarregando,
   type = 'button',
   className,
+  disabled,
   children,
   ...rest
 }: ButtonProps) {
@@ -22,8 +29,15 @@ export function Button({
   ].join(' ')
 
   return (
-    <button type={type} className={classes} {...rest}>
-      {children}
+    <button
+      type={type}
+      className={classes}
+      disabled={disabled || carregando}
+      aria-busy={carregando || undefined}
+      {...rest}
+    >
+      {carregando && <span className={styles.indicador} aria-hidden="true" />}
+      {carregando && textoCarregando ? textoCarregando : children}
     </button>
   )
 }

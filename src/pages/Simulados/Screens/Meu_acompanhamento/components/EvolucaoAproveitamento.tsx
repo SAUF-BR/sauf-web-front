@@ -1,6 +1,6 @@
 import { Suspense } from 'react'
 import type { PontoEvolucao } from '../../../../../features/simulados'
-import { Esqueleto } from '../../../compartilhados/Esqueleto/Esqueleto'
+import { Esqueleto } from '../../../../../components/ui/Esqueleto/Esqueleto'
 import { formatarPorcentagem } from '../../../compartilhados/conteudo'
 import { comentarioEvolucao, rotuloDataHora } from '../conteudo'
 import { GraficoEvolucao } from '../graficos'
