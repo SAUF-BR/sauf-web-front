@@ -1,0 +1,37 @@
+@use '../../../../styles/variables' as *;
+
+.cabecalho {
+  scroll-margin-top: calc(#{$header-height} + #{$spacing-md});
+}
+
+.selo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: $spacing-sm $spacing-md;
+}
+
+.atualizacao {
+  font-size: 0.875rem;
+  color: $color-text-secondary;
+}
+
+.nome {
+  margin-top: $spacing-md;
+  font-family: $font-serif;
+  font-size: 2.25rem;
+  font-weight: 400;
+  line-height: 1.1;
+  color: $color-green;
+
+  @media (min-width: $breakpoint-md) {
+    font-size: 2.75rem;
+  }
+}
+
+.descricao {
+  margin-top: $spacing-md;
+  font-size: 1rem;
+  line-height: 1.7;
+  color: $color-text-secondary;
+}

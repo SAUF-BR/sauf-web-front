@@ -94,27 +94,15 @@ export const formasIngressoMock: FormaIngresso[] = [
     prazos: [
       {
         titulo: 'Inscrições',
-        inicio: null,
-        fim: null,
-        status: 'sem-data',
       },
       {
         titulo: 'Resultado da 1ª chamada',
-        inicio: null,
-        fim: null,
-        status: 'sem-data',
       },
       {
         titulo: 'Resultado da 2ª chamada',
-        inicio: null,
-        fim: null,
-        status: 'sem-data',
       },
       {
         titulo: 'Lista de espera',
-        inicio: null,
-        fim: null,
-        status: 'sem-data',
       },
     ],
     perguntasFrequentes: [
@@ -250,27 +238,15 @@ export const formasIngressoMock: FormaIngresso[] = [
   prazos: [
     {
       titulo: 'Período de inscrições',
-      inicio: null,
-      fim: null,
-      status: 'sem-data',
     },
     {
       titulo: 'Resultado da seleção',
-      inicio: null,
-      fim: null,
-      status: 'sem-data',
     },
     {
       titulo: 'Complementação da inscrição',
-      inicio: null,
-      fim: null,
-      status: 'sem-data',
     },
     {
       titulo: 'Lista de espera',
-      inicio: null,
-      fim: null,
-      status: 'sem-data',
     },
   ],
   perguntasFrequentes: [
@@ -416,27 +392,15 @@ export const formasIngressoMock: FormaIngresso[] = [
   prazos: [
     {
       titulo: 'Período de inscrições',
-      inicio: null,
-      fim: null,
-      status: 'sem-data',
     },
     {
       titulo: 'Resultado da chamada regular',
-      inicio: null,
-      fim: null,
-      status: 'sem-data',
     },
     {
       titulo: 'Manifestação de interesse na lista de espera',
-      inicio: null,
-      fim: null,
-      status: 'sem-data',
     },
     {
       titulo: 'Convocações e matrículas',
-      inicio: null,
-      fim: null,
-      status: 'sem-data',
     },
   ],
   perguntasFrequentes: [
@@ -491,6 +455,7 @@ export const formasIngressoMock: FormaIngresso[] = [
 
 {
   id: 'enem',
+  prefixoCalendario: 'enem',
   nome: 'ENEM',
   subtitulo: 'Sua nota como porta de entrada para a graduação',
   categoria: 'Guia de ingresso',
@@ -598,27 +563,17 @@ export const formasIngressoMock: FormaIngresso[] = [
   prazos: [
     {
       titulo: 'Publicação do edital',
-      inicio: null,
-      fim: null,
-      status: 'sem-data',
     },
     {
       titulo: 'Período de inscrições',
-      inicio: null,
-      fim: null,
-      status: 'sem-data',
     },
     {
       titulo: 'Aplicação das provas',
-      inicio: null,
-      fim: null,
-      status: 'sem-data',
+      chavesCalendario: ['prova-1', 'prova-2'],
     },
     {
       titulo: 'Divulgação dos resultados',
-      inicio: null,
-      fim: null,
-      status: 'sem-data',
+      chavesCalendario: ['resultado'],
     },
   ],
   perguntasFrequentes: [

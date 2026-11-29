@@ -1,31 +1,20 @@
-import type { FormaIngresso } from '../../../../features/formasIngresso/types'
-import styles from '../FormasIngressoConteudo/FormasIngressoConteudo.module.scss'
 import { Tag } from '../../../../components/ui/Tag/Tag'
+import type { FormaIngresso } from '../../../../features/formasIngresso/types'
+import styles from './CabecalhoForma.module.scss'
 
-type CabecalhoFormaProps = {
-  categoria: FormaIngresso['categoria']
-  atualizadoEm: FormaIngresso['atualizadoEm']
-  nome: FormaIngresso['nome']
-  descricao: FormaIngresso['descricao']
-}
+type CabecalhoFormaProps = Pick<FormaIngresso, 'categoria' | 'atualizadoEm' | 'nome' | 'descricao'>
 
-export function CabecalhoForma({
-  categoria,
-  atualizadoEm,
-  nome,
-  descricao,
-}: CabecalhoFormaProps) {
+// Abre o guia: é a seção "O que é" do índice da página
+export function CabecalhoForma({ categoria, atualizadoEm, nome, descricao }: CabecalhoFormaProps) {
   return (
-    <>
-      <div className={styles.identificacao}>
+    <header id="o-que-e" className={styles.cabecalho}>
+      <div className={styles.selo}>
         <Tag variant="destaque">{categoria}</Tag>
-        <span className={styles.atualizacao}>
-          Atualizado em {atualizadoEm}
-        </span>
+        <span className={styles.atualizacao}>Atualizado em {atualizadoEm}</span>
       </div>
 
-      <h1 id="o-que-e">{nome}</h1>
+      <h2 className={styles.nome}>{nome}</h2>
       <p className={styles.descricao}>{descricao}</p>
-    </>
+    </header>
   )
 }

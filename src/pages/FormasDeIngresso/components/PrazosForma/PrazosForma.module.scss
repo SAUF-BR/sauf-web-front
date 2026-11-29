@@ -1,0 +1,86 @@
+@use '../../../../styles/variables' as *;
+@use '../../../../styles/mixins' as *;
+
+.prazos {
+  display: grid;
+  gap: $spacing-md;
+
+  @media (min-width: $breakpoint-md) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @media (min-width: $breakpoint-xl) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.prazo {
+  // Cor da situação: o ponto e o rótulo usam a mesma
+  --cor-situacao: #{$color-grey};
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: $spacing-xs;
+  padding: $spacing-md;
+  background: $color-surface;
+  border: 1px solid $color-border-light;
+  border-radius: $radius-md;
+}
+
+.concluido {
+  --cor-situacao: #{$color-green};
+}
+
+.atual {
+  --cor-situacao: #{$color-yellow-dark};
+  border-color: $color-yellow;
+  background: $color-yellow-soft;
+}
+
+.futuro {
+  --cor-situacao: #{$color-blue-primary};
+}
+
+.ponto {
+  width: 0.75rem;
+  height: 0.75rem;
+  margin-bottom: $spacing-xs;
+  background: var(--cor-situacao);
+  border-radius: $radius-full;
+}
+
+.sem-data .ponto {
+  background: transparent;
+  border: 1px solid $color-grey;
+}
+
+.situacao {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--cor-situacao);
+}
+
+.titulo {
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.4;
+  color: $color-blue-primary;
+}
+
+.periodo {
+  font-size: 0.875rem;
+  color: $color-text-secondary;
+}
+
+.nota {
+  margin-top: $spacing-md;
+  font-size: 0.875rem;
+  color: $color-text-secondary;
+
+  a {
+    @include text-link;
+  }
+}

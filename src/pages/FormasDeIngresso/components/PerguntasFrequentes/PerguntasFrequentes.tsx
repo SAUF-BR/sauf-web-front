@@ -1,29 +1,26 @@
-type PerguntaFrequente = {
-  pergunta: string
-  resposta: string
-}
+import { ChevronDown } from 'lucide-react'
+import type { FormaIngresso } from '../../../../features/formasIngresso/types'
+import { SecaoForma } from '../SecaoForma/SecaoForma'
+import styles from './PerguntasFrequentes.module.scss'
 
 type PerguntasFrequentesProps = {
-  perguntas: PerguntaFrequente[]
+  perguntas: FormaIngresso['perguntasFrequentes']
 }
 
-import styles from '../FormasIngressoConteudo/FormasIngressoConteudo.module.scss'
-
-export function PerguntasFrequentes({
-  perguntas,
-}: PerguntasFrequentesProps) {
+export function PerguntasFrequentes({ perguntas }: PerguntasFrequentesProps) {
   return (
-    <section className={styles.secao} id="perguntas-frequentes">
-      <h2>Perguntas frequentes</h2>
-
+    <SecaoForma id="perguntas-frequentes" titulo="Perguntas frequentes">
       <div className={styles.perguntas}>
         {perguntas.map((item) => (
-          <details key={item.pergunta}>
-            <summary>{item.pergunta}</summary>
-            <p>{item.resposta}</p>
+          <details key={item.pergunta} className={styles.pergunta}>
+            <summary className={styles.resumo}>
+              {item.pergunta}
+              <ChevronDown size="1em" className={styles.seta} aria-hidden="true" />
+            </summary>
+            <p className={styles.resposta}>{item.resposta}</p>
           </details>
         ))}
       </div>
-    </section>
+    </SecaoForma>
   )
 }

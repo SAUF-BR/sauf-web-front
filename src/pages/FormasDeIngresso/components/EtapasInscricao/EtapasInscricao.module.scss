@@ -1,0 +1,44 @@
+@use 'sass:color';
+@use '../../../../styles/variables' as *;
+
+.etapas {
+  display: grid;
+  gap: $spacing-md;
+
+  @media (min-width: $breakpoint-md) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @media (min-width: $breakpoint-xl) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.etapa {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-xs;
+  padding: $spacing-md;
+  background: $color-surface;
+  border: 1px solid $color-border-light;
+  border-radius: $radius-md;
+}
+
+.numero {
+  font-size: 0.875rem;
+  font-weight: 800;
+  color: $color-yellow-dark;
+}
+
+.titulo {
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.4;
+  color: $color-blue-primary;
+}
+
+.descricao {
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: $color-text-secondary;
+}

@@ -1,0 +1,29 @@
+@use '../../../../styles/variables' as *;
+
+.requisitos {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-sm;
+}
+
+.requisito {
+  display: flex;
+  align-items: flex-start;
+  gap: $spacing-sm;
+  line-height: 1.6;
+  color: $color-blue-secondary;
+}
+
+.marca {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 1.375rem;
+  height: 1.375rem;
+  margin-top: 1px;
+  font-size: 0.75rem;
+  color: $color-green;
+  background: $color-green-soft;
+  border-radius: $radius-full;
+}

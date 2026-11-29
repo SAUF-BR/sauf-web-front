@@ -1,30 +1,25 @@
 import type { EtapaIngresso } from '../../../../features/formasIngresso/types'
-
-import styles from '../FormasIngressoConteudo/FormasIngressoConteudo.module.scss'
+import { SecaoForma } from '../SecaoForma/SecaoForma'
+import styles from './EtapasInscricao.module.scss'
 
 type EtapasInscricaoProps = {
   etapas: EtapaIngresso[]
 }
 
-export function EtapasInscricao({
-  etapas,
-}: EtapasInscricaoProps) {
+export function EtapasInscricao({ etapas }: EtapasInscricaoProps) {
   return (
-    <section className={styles.secao} id="como-se-inscrever">
-      <h2>Como se inscrever, passo a passo</h2>
-
-      <div className={styles.etapas}>
+    <SecaoForma id="como-se-inscrever" titulo="Como se inscrever, passo a passo">
+      <ol className={styles.etapas}>
         {etapas.map((etapa, indice) => (
-          <article className={styles.etapa} key={etapa.titulo}>
-            <span className={styles.numero}>
+          <li key={etapa.titulo} className={styles.etapa}>
+            <span className={styles.numero} aria-hidden="true">
               {String(indice + 1).padStart(2, '0')}
             </span>
-
-            <h3>{etapa.titulo}</h3>
-            <p>{etapa.descricao}</p>
-          </article>
+            <h4 className={styles.titulo}>{etapa.titulo}</h4>
+            <p className={styles.descricao}>{etapa.descricao}</p>
+          </li>
         ))}
-      </div>
-    </section>
+      </ol>
+    </SecaoForma>
   )
 }

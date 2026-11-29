@@ -1,0 +1,51 @@
+@use '../../../../styles/variables' as *;
+@use '../../../../styles/mixins' as *;
+
+.perguntas {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-sm;
+}
+
+.pergunta {
+  background: $color-surface;
+  border: 1px solid $color-border-light;
+  border-radius: $radius-md;
+
+  &[open] .seta {
+    transform: rotate(180deg);
+  }
+}
+
+.resumo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $spacing-md;
+  padding: $spacing-md;
+  font-weight: 600;
+  color: $color-blue-primary;
+  list-style: none;
+  cursor: pointer;
+
+  &::-webkit-details-marker {
+    display: none;
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+    border-radius: $radius-md;
+  }
+}
+
+.seta {
+  flex-shrink: 0;
+  color: $color-text-secondary;
+  transition: transform 0.15s;
+}
+
+.resposta {
+  padding: 0 $spacing-md $spacing-md;
+  line-height: 1.6;
+  color: $color-text-secondary;
+}

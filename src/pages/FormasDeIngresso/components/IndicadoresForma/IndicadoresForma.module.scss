@@ -1,0 +1,34 @@
+@use '../../../../styles/variables' as *;
+
+.indicadores {
+  display: grid;
+  gap: $spacing-md;
+  margin-top: $spacing-lg;
+
+  @media (min-width: $breakpoint-md) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.indicador {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-xs;
+  padding: $spacing-md;
+}
+
+// Mesmo rótulo/valor dos números dos cards das listagens
+.rotulo {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: $color-text-secondary;
+}
+
+.valor {
+  font-size: 1.0625rem;
+  font-weight: 800;
+  line-height: 1.35;
+  color: $color-blue-primary;
+}

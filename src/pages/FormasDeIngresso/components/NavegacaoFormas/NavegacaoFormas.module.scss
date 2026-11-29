@@ -1,0 +1,120 @@
+@use 'sass:color';
+@use '../../../../styles/variables' as *;
+@use '../../../../styles/mixins' as *;
+
+.painel {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-lg;
+}
+
+// Mesmo rótulo dos grupos de filtro das listagens
+.titulo {
+  margin-bottom: $spacing-sm;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: $color-text-secondary;
+}
+
+.formas {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-sm;
+}
+
+.forma {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-xs;
+  width: 100%;
+  padding: $spacing-sm $spacing-md;
+  text-align: left;
+  color: $color-blue-primary;
+  background: $color-surface;
+  border: 1px solid $color-border-light;
+  border-radius: $radius-md;
+  cursor: pointer;
+  transition: border-color 0.15s, background-color 0.15s;
+
+  &:hover:not(.ativa) {
+    border-color: $color-grey;
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+}
+
+.ativa {
+  color: $color-white;
+  background: $color-green;
+  border-color: $color-green;
+
+  .subtitulo {
+    color: $color-green-soft;
+  }
+}
+
+.nome {
+  font-size: 0.9375rem;
+  font-weight: 700;
+}
+
+.subtitulo {
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  color: $color-text-secondary;
+}
+
+.nestaPagina {
+  padding-top: $spacing-lg;
+  border-top: 1px solid $color-border-light;
+}
+
+.secoes {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-sm;
+}
+
+.secao {
+  font-size: 0.9375rem;
+  color: $color-text-secondary;
+  text-decoration: none;
+
+  &:hover {
+    color: $color-green;
+    text-decoration: underline;
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+    border-radius: $radius-sm;
+  }
+}
+
+// Tablet: as quatro formas lado a lado; o índice da página só aparece na lateral do desktop
+@media (max-width: #{$breakpoint-lg - 1px}) {
+  .formas {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .nestaPagina {
+    display: none;
+  }
+}
+
+@media (min-width: $breakpoint-md) and (max-width: #{$breakpoint-lg - 1px}) {
+  .formas {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: #{$breakpoint-sm - 1px}) {
+  .subtitulo {
+    display: none;
+  }
+}
