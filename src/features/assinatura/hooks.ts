@@ -44,11 +44,20 @@ export function useAssinaturaAtual({ enabled = true }: { enabled?: boolean } = {
 export function useTemAssinaturaAtiva() {
   const { data: usuario, isPending: carregandoUsuario } = useUsuarioAtual()
   const consulta = useAssinaturaAtual({ enabled: !!usuario })
+  // Sem resposta da API não dá para saber se assina: a tela avisa em vez de mandar ao paywall
+  const semResposta = { erro: null, tentarDeNovo: () => {}, tentando: false }
 
-  if (carregandoUsuario) return { ativa: false, isPending: true }
-  if (!usuario) return { ativa: false, isPending: false }
+  if (carregandoUsuario) return { ativa: false, isPending: true, ...semResposta }
+  if (!usuario) return { ativa: false, isPending: false, ...semResposta }
+  if (ASSINATURA_SIMULADA) return { ativa: true, isPending: false, ...semResposta }
 
-  return { ativa: !!consulta.data || ASSINATURA_SIMULADA, isPending: consulta.isPending && !ASSINATURA_SIMULADA }
+  return {
+    ativa: !!consulta.data,
+    isPending: consulta.isPending,
+    erro: consulta.isError && consulta.data === undefined ? consulta.error : null,
+    tentarDeNovo: () => void consulta.refetch(),
+    tentando: consulta.isFetching,
+  }
 }
 
 // Depois de qualquer tentativa de mudança, recarrega a assinatura (selo "Seu plano", resumo

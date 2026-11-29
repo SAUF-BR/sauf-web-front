@@ -1,5 +1,5 @@
 import { Navigate, Outlet } from 'react-router-dom'
-import { useTemAssinaturaAtiva } from '../features/assinatura'
+import { ConferindoAcesso } from './ConferindoAcesso'
 import { ROTAS } from './paths'
 
 /**
@@ -7,13 +7,9 @@ import { ROTAS } from './paths'
  * Quem já assina é levado direto à tela de Simulados.
  */
 export function SemAssinaturaRoute() {
-  const { ativa, isPending } = useTemAssinaturaAtiva()
-
-  if (isPending) return null
-
-  if (ativa) {
-    return <Navigate to={ROTAS.simulados} replace />
-  }
-
-  return <Outlet />
+  return (
+    <ConferindoAcesso>
+      {({ ativa }) => (ativa ? <Navigate to={ROTAS.simulados} replace /> : <Outlet />)}
+    </ConferindoAcesso>
+  )
 }

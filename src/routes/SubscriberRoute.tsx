@@ -1,5 +1,5 @@
 import { Navigate, Outlet } from 'react-router-dom'
-import { useTemAssinaturaAtiva } from '../features/assinatura'
+import { ConferindoAcesso } from './ConferindoAcesso'
 import { ROTAS } from './paths'
 
 /**
@@ -7,13 +7,9 @@ import { ROTAS } from './paths'
  * Quem não assina (ou não entrou) é levado ao paywall de Simulados.
  */
 export function SubscriberRoute() {
-  const { ativa, isPending } = useTemAssinaturaAtiva()
-
-  if (isPending) return null
-
-  if (!ativa) {
-    return <Navigate to={ROTAS.simuladosPaywall} replace />
-  }
-
-  return <Outlet />
+  return (
+    <ConferindoAcesso>
+      {({ ativa }) => (ativa ? <Outlet /> : <Navigate to={ROTAS.simuladosPaywall} replace />)}
+    </ConferindoAcesso>
+  )
 }

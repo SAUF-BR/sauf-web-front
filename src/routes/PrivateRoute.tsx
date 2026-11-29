@@ -1,4 +1,5 @@
 import { Navigate, Outlet, useLocation } from 'react-router-dom'
+import { Carregando } from '../components/ui/Carregando/Carregando'
 import { useUsuarioAtual } from '../features/auth'
 import { ErroConta } from '../features/auth/components/ErroConta/ErroConta'
 import { ROTAS } from './paths'
@@ -11,7 +12,7 @@ export function PrivateRoute() {
   const { data: usuario, isPending, isError } = useUsuarioAtual()
   const location = useLocation()
 
-  if (isPending) return null
+  if (isPending) return <Carregando mensagem="Conferindo sua conta…" atraso />
 
   // API fora do ar ou erro no servidor: não dá para saber se a pessoa entrou.
   // Mandar ao login seria enganoso (ela pode estar logada); mostra o erro com "Tentar de novo".

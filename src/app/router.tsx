@@ -44,7 +44,7 @@ const Cronometro = lazy(() => import('../pages/Simulados/Screens/Cronometro'))
 const Ranking = lazy(() => import('../pages/Simulados/Screens/Ranking'))
 
 function SobDemanda({ children }: { children: ReactNode }) {
-  return <Suspense fallback={<Carregando mensagem="Abrindo…" />}>{children}</Suspense>
+  return <Suspense fallback={<Carregando mensagem="Abrindo…" atraso />}>{children}</Suspense>
 }
 
 const router = createBrowserRouter(
