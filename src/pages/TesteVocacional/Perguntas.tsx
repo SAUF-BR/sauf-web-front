@@ -28,6 +28,30 @@ export default function Perguntas() {
   const salvarResposta = useSalvarResposta()
   const finalizarTeste = useFinalizarTeste()
 
+  // Calculado em todo render para que os hooks (useEffect abaixo) sejam chamados na
+  // mesma ordem, inclusive quando as consultas ainda estão carregando (regra do React).
+  const perguntas = questionario.data ?? []
+  const respostas = progresso.data?.respostas ?? {}
+  const total = perguntas.length
+
+  const numeroNaUrl = Number(searchParams.get('pergunta'))
+  const urlValida =
+    total > 0 && Number.isInteger(numeroNaUrl) && numeroNaUrl >= 1 && numeroNaUrl <= total
+  const numero = urlValida
+    ? numeroNaUrl
+    : total > 0
+      ? obterNumeroParaContinuar(perguntas, respostas)
+      : 1
+
+  // Sem ?pergunta=N na URL, obterNumeroParaContinuar retorna a próxima sem resposta e,
+  // ao salvar uma resposta, a conta muda e a tela "pula" sozinha. Travamos o número na URL
+  // para a pergunta só mudar quando o usuário clicar em Anterior/Próxima/Pular.
+  useEffect(() => {
+    if (total > 0 && !urlValida) {
+      setSearchParams({ pergunta: String(numero) }, { replace: true })
+    }
+  }, [total, urlValida, numero, setSearchParams])
+
   // Erro numa atualização em segundo plano não esconde o teste já na tela
   if (questionario.isLoadingError || progresso.isLoadingError) {
     const comErro = [questionario, progresso].filter((consulta) => consulta.isLoadingError)
@@ -51,23 +75,6 @@ export default function Perguntas() {
       </main>
     )
   }
-
-  const perguntas = questionario.data
-  const { respostas } = progresso.data
-  const total = perguntas.length
-
-  const numeroNaUrl = Number(searchParams.get('pergunta'))
-  const urlValida = Number.isInteger(numeroNaUrl) && numeroNaUrl >= 1 && numeroNaUrl <= total
-  const numero = urlValida ? numeroNaUrl : obterNumeroParaContinuar(perguntas, respostas)
-
-  // Sem ?pergunta=N na URL, obterNumeroParaContinuar retorna a próxima sem resposta e,
-  // ao salvar uma resposta, a conta muda e a tela "pula" sozinha. Travamos o número na URL
-  // para a pergunta só mudar quando o usuário clicar em Anterior/Próxima/Pular.
-  useEffect(() => {
-    if (!urlValida) {
-      setSearchParams({ pergunta: String(numero) }, { replace: true })
-    }
-  }, [urlValida, numero, setSearchParams])
 
   const pergunta = perguntas[numero - 1]
   const alternativaSelecionada = respostas[pergunta.id] ?? null
