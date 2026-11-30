@@ -6,6 +6,7 @@ import {
   obterSituacao,
   planoGratuito,
   recursosNovos,
+  useAbrirPortalAssinatura,
   useAssinarComCheckout,
   useAssinaturaAtual,
   useCancelarAssinatura,
@@ -26,11 +27,12 @@ export default function GerenciarAssinatura() {
   const consultaPlanos = usePlanos()
   const consultaAssinatura = useAssinaturaAtual()
   const checkout = useAssinarComCheckout()
+  const portal = useAbrirPortalAssinatura()
   const cancelar = useCancelarAssinatura()
   const reativar = useReativarAssinatura()
   const [planoEscolhido, setPlanoEscolhido] = useState<Plano | null>(null)
   const avisoRetorno = useAvisoRetornoCheckout()
-  const ocupado = checkout.isPending || reativar.isPending || cancelar.isPending
+  const ocupado = checkout.isPending || portal.isPending || reativar.isPending || cancelar.isPending
 
   return (
     <main>
@@ -50,11 +52,18 @@ export default function GerenciarAssinatura() {
           const textos =
             TEXTOS_CABECALHO[situacao === 'sem-assinatura' ? 'semAssinatura' : 'assinante']
 
+          // Quem já assina e quer trocar de plano (upgrade/downgrade) vai pelo portal do Stripe —
+          // criar novo checkout é recusado pelo backend (ADR-BE-014: proration no portal).
+          const temAssinaturaPaga = situacao === 'ativa' || situacao === 'cancelamento-agendado'
+
           // O erro aparece no cartão onde a pessoa clicou: o plano escolhido ou,
           // para reativar, o plano atual
           function erroDoCartao(planoId: string) {
             if (checkout.isError && checkout.variables?.plano === planoId) {
               return checkout.error.message
+            }
+            if (portal.isError && planoId !== planoAtual?.id && planoId !== planoFree?.id) {
+              return portal.error.message
             }
             if (reativar.isError && planoId === planoAtual?.id) return reativar.error.message
             if (cancelar.isError && planoId === planoFree?.id) return cancelar.error.message
@@ -63,15 +72,23 @@ export default function GerenciarAssinatura() {
           // O indicador aparece no botão do cartão clicado, pelo mesmo critério do erro
           function carregandoNoCartao(planoId: string) {
             if (checkout.isPending) return checkout.variables?.plano === planoId
+            if (portal.isPending && planoId !== planoAtual?.id && planoId !== planoFree?.id) {
+              return true
+            }
             if (reativar.isPending) return planoId === planoAtual?.id
             return cancelar.isPending && planoId === planoFree?.id
           }
 
-          // Voltar ao Free é cancelar o plano pago: o Free não se assina.
-          // Assinar/trocar passa pelo Stripe Checkout (ADR-BE-014): abrimos o modal de aceite.
+          // Free = cancelar o plano pago; assinar pela primeira vez abre o modal de checkout
+          // e aceita o termo; upgrade/downgrade de quem já assina vai pelo portal do Stripe.
           function escolher(plano: Plano) {
-            if (planoGratuito(plano)) cancelar.mutate()
-            else setPlanoEscolhido(plano)
+            if (planoGratuito(plano)) {
+              cancelar.mutate()
+            } else if (temAssinaturaPaga) {
+              portal.mutate()
+            } else {
+              setPlanoEscolhido(plano)
+            }
           }
 
           return (

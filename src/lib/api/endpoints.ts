@@ -69,5 +69,6 @@ export const endpoints = {
     cancelar: '/assinatura/cancelar',
     reativar: '/assinatura/reativar',
     checkout: '/assinatura/checkout',
+    portal: '/assinatura/portal',
   },
 } as const

@@ -2,6 +2,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import type { PlanoAssinatura } from '../../types'
 import { useUsuarioAtual } from '../auth'
 import {
+  abrirPortalAssinatura,
   cancelarAssinatura,
   criarCheckoutAssinatura,
   getAssinaturaAtual,
@@ -85,6 +86,20 @@ export function useAssinarComCheckout() {
   return useMutation({
     mutationFn: ({ plano, aceiteTermo }: { plano: PlanoAssinatura; aceiteTermo: boolean }) =>
       criarCheckoutAssinatura(plano, aceiteTermo),
+    onSuccess: ({ url }) => {
+      window.location.href = url
+    },
+  })
+}
+
+/**
+ * Abre o Customer Portal do Stripe: usado para trocar de plano (upgrade/downgrade),
+ * atualizar o cartão ou baixar faturas. É o caminho oficial quando já existe assinatura
+ * ativa — criar novo checkout para quem já assina é recusado pelo backend.
+ */
+export function useAbrirPortalAssinatura() {
+  return useMutation({
+    mutationFn: abrirPortalAssinatura,
     onSuccess: ({ url }) => {
       window.location.href = url
     },
