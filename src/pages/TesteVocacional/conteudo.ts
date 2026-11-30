@@ -1,4 +1,4 @@
-import { Heart, Lock, type LucideIcon } from 'lucide-react'
+import { Lock, type LucideIcon } from 'lucide-react'
 
 export type ItemAntesDeComecar = {
   id: string
@@ -19,12 +19,6 @@ export const ITENS_ANTES_DE_COMECAR: ItemAntesDeComecar[] = [
     indicador: "12'",
     titulo: 'Cerca de 12 minutos',
     descricao: 'Dá para responder no celular, no intervalo da aula.',
-  },
-  {
-    id: 'recomendacoes',
-    indicador: Heart,
-    titulo: 'Recomendações personalizadas',
-    descricao: 'Os cursos sugeridos entram na sua página inicial.',
   },
   {
     id: 'privacidade',
