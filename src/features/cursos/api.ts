@@ -148,7 +148,7 @@ export async function getCursosPorArea(area: string): Promise<CursosPorArea> {
   )
 
   return {
-    cursos: [],
+    cursos: data.content.map(paraCurso),
     total: data.totalElements,
   }
 }
