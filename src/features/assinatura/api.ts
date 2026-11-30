@@ -26,6 +26,15 @@ export async function criarCheckoutAssinatura(
   return data
 }
 
+/**
+ * Customer Portal do Stripe: usuário com assinatura ativa troca de plano, atualiza cartão ou
+ * baixa fatura por lá (ADR-BE-014). O backend devolve a URL de sessão do portal.
+ */
+export async function abrirPortalAssinatura(): Promise<{ url: string }> {
+  const { data } = await apiClient.post<{ url: string }>(endpoints.assinatura.portal)
+  return data
+}
+
 export async function cancelarAssinatura(): Promise<void> {
   await apiClient.post(endpoints.assinatura.cancelar)
 }
