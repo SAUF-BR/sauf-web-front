@@ -37,7 +37,8 @@ export default function Resultado() {
 
   if (!resultado) return <Navigate to={ROTAS.testeVocacional} replace />
 
-  const area = ROTULO_AREA[resultado.areaPrincipal]
+  const areaPrincipal = resultado.areaPrincipal
+  const area = ROTULO_AREA[areaPrincipal]
 
   function refazerTeste() {
     refazer.mutate(undefined, {
@@ -73,7 +74,9 @@ export default function Resultado() {
       </section>
 
       <div className={styles.conteudo}>
-        <CursosRecomendados area={area} />
+        {/* Passa o enum minusculo ('tecnologia' | 'saude' | 'educacao') — nao o rotulo
+            capitalizado — para o mapeamento area vocacional -> codigo Cine funcionar. */}
+        <CursosRecomendados area={areaPrincipal} />
       </div>
     </main>
   )
