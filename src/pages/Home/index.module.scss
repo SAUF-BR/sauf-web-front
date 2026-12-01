@@ -9,6 +9,8 @@
 .heroConteudo {
   @include container;
   display: grid;
+  // minmax(0, …): sem ele o conteúdo alarga a coluna e a página rola de lado em 320px
+  grid-template-columns: minmax(0, 1fr);
   gap: $spacing-xl;
   padding-top: $spacing-xl;
   padding-bottom: $spacing-xl;
