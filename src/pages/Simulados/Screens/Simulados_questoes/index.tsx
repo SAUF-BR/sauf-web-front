@@ -21,6 +21,7 @@ import { OptionRow } from './components/OptionRow/OptionRow'
 import { SimuladoHeader } from './components/SimuladoHeader/SimuladoHeader'
 import { EsqueletoQuestao } from './components/EsqueletoQuestao/EsqueletoQuestao'
 import { ModalFinalizar } from './components/ModalFinalizar/ModalFinalizar'
+import { CreditoQuestoes } from '../../compartilhados/CreditoQuestoes/CreditoQuestoes'
 import styles from './index.module.scss'
 
 const SEGUNDOS_ALERTA = 30
@@ -352,6 +353,7 @@ function Execucao({ simulado }: { simulado: SimuladoDetalhe }) {
           <p className={styles.bottomFooterNote}>
             Você pode voltar em qualquer questão antes de finalizar o simulado.
           </p>
+          <CreditoQuestoes />
         </div>
       </section>
 

@@ -1,0 +1,17 @@
+@use '../../../../styles/variables' as *;
+@use '../../../../styles/mixins' as *;
+
+.credito {
+  margin: 0;
+  font-size: 0.75rem;
+  line-height: 1.6;
+  color: $color-text-secondary;
+}
+
+.link {
+  @include text-link;
+}
+
+.somenteLeitor {
+  @include visually-hidden;
+}

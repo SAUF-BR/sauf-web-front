@@ -11,6 +11,7 @@ import { AvisoErro } from '../../../../components/ui/AvisoErro/AvisoErro'
 import { IndicadorBotao } from '../../../../components/ui/Botao/Botao'
 import { Seletor } from '../../compartilhados/Seletor/Seletor'
 import { FilterPillButton } from './components/FilterPillButton/FilterPillButton'
+import { CreditoQuestoes } from '../../compartilhados/CreditoQuestoes/CreditoQuestoes'
 import { Trilha } from '../../compartilhados/Trilha/Trilha'
 import {
   NOME_AREA,
@@ -274,6 +275,8 @@ function Revisao({ revisao }: { revisao: RevisaoSimulado }) {
               Ver {restantes === 1 ? 'a outra questão' : `as outras ${restantes} questões`}
             </button>
           )}
+
+          <CreditoQuestoes />
         </div>
       </section>
     </main>
