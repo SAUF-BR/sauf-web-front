@@ -192,9 +192,16 @@
     @include focus-ring($color-yellow);
   }
 
-  &:disabled {
+  &[aria-disabled='true'] {
     cursor: wait;
   }
+}
+
+.erro {
+  margin: 0;
+  padding: $spacing-xs $spacing-md;
+  font-size: 0.875rem;
+  color: $color-white;
 }
 
 // Mesmo destaque do header: amarelo marca a página atual

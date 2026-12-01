@@ -16,6 +16,11 @@
   gap: $spacing-lg;
   height: $header-height;
 
+  // Celular estreito (320px): menu, logo e as três ações precisam caber
+  @media (max-width: #{$breakpoint-sm - 1px}) {
+    gap: $spacing-sm;
+  }
+
   @media (min-width: $breakpoint-xl) {
     gap: $spacing-xl;
   }
@@ -108,6 +113,10 @@
   align-items: center;
   gap: $spacing-md;
   margin-left: auto;
+
+  @media (max-width: #{$breakpoint-sm - 1px}) {
+    gap: $spacing-xs;
+  }
 }
 
 .acao {

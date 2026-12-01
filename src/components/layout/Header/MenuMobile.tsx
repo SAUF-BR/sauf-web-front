@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom'
 import { Heart, LogIn, LogOut, Menu, UserRound, UserPlus, X } from 'lucide-react'
 import { Dialog, Heading, Modal, ModalOverlay } from 'react-aria-components/Modal'
@@ -16,6 +16,8 @@ export function MenuMobile() {
   const { pathname, search } = useLocation()
   const pagina = pathname + search
   const [abertoEm, setAbertoEm] = useState<string | null>(null)
+  // Mudou de página: esquece, para não reabrir ao voltar a ela depois
+  if (abertoEm !== null && abertoEm !== pagina) setAbertoEm(null)
   const aberto = abertoEm === pagina
   const setAberto = (valor: boolean) => setAbertoEm(valor ? pagina : null)
   const { data: usuario } = useUsuarioAtual()
@@ -28,6 +30,15 @@ export function MenuMobile() {
     },
   })
 
+  // Alargou até o desktop (ex.: girou o tablet): lá quem navega é a lista do header
+  useEffect(() => {
+    if (!aberto) return
+    const desktop = window.matchMedia('(min-width: 1024px)')
+    const aoMudar = () => desktop.matches && setAbertoEm(null)
+    desktop.addEventListener('change', aoMudar)
+    return () => desktop.removeEventListener('change', aoMudar)
+  }, [aberto])
+
   return (
     <>
       <button
@@ -36,7 +47,10 @@ export function MenuMobile() {
         aria-label="Abrir menu"
         aria-expanded={aberto}
         aria-haspopup="dialog"
-        onClick={() => setAberto(true)}
+        onClick={() => {
+          sair.reset()
+          setAberto(true)
+        }}
       >
         <Menu size="1em" aria-hidden="true" />
       </button>
@@ -101,12 +115,18 @@ export function MenuMobile() {
                     <button
                       type="button"
                       className={styles.item}
-                      onClick={() => sair.mutate()}
-                      disabled={sair.isPending}
+                      // Sem `disabled`: o botão desabilitado perde o foco e o Esc para de funcionar
+                      onClick={() => !sair.isPending && sair.mutate()}
+                      aria-disabled={sair.isPending}
                     >
                       <LogOut size="1em" aria-hidden="true" className={styles.icone} />
                       {sair.isPending ? 'Saindo…' : 'Sair'}
                     </button>
+                    {sair.isError && (
+                      <p role="alert" className={styles.erro}>
+                        Não foi possível sair. Tente de novo.
+                      </p>
+                    )}
                   </li>
                 </ul>
               ) : (
