@@ -1,0 +1,32 @@
+@use '../../../styles/variables' as *;
+@use '../../../styles/mixins' as *;
+
+.rodape {
+  background: $color-fundo-lateral;
+  border-top: 1px solid $color-border-light;
+}
+
+.conteudo {
+  @include container;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: $spacing-xs $spacing-lg;
+  padding-top: $spacing-md;
+  padding-bottom: $spacing-md;
+  font-size: 0.8125rem;
+}
+
+.texto {
+  max-width: 46rem;
+  line-height: 1.5;
+  color: $color-blue-secondary;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  @include text-link;
+}

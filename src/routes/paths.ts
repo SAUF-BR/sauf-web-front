@@ -15,6 +15,7 @@ export const ROTAS = {
   universidadeDetalhe: (universidadeId: string) => `/universidades/${universidadeId}`,
   formasDeIngresso: '/formas-de-ingresso',
   calendario: '/calendario',
+  creditos: '/creditos',
   testeVocacional: '/teste-vocacional',
   testeVocacionalPerguntas: '/teste-vocacional/perguntas',
   testeVocacionalResultado: '/teste-vocacional/resultado',

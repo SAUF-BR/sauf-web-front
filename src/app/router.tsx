@@ -42,6 +42,7 @@ const SimuladosRevisao = lazy(() => import('../pages/Simulados/Screens/Simulados
 const SimuladosMeuAcompanhamento = lazy(() => import('../pages/Simulados/Screens/Meu_acompanhamento'))
 const Cronometro = lazy(() => import('../pages/Simulados/Screens/Cronometro'))
 const Ranking = lazy(() => import('../pages/Simulados/Screens/Ranking'))
+const Creditos = lazy(() => import('../pages/Creditos'))
 
 function SobDemanda({ children }: { children: ReactNode }) {
   return <Suspense fallback={<Carregando mensagem="Abrindo…" atraso />}>{children}</Suspense>
@@ -75,6 +76,7 @@ const router = createBrowserRouter(
 
         <Route path={ROTAS.formasDeIngresso} element={<FormasIngresso />} />
         <Route path={ROTAS.calendario} element={<Calendario />} />
+        <Route path={ROTAS.creditos} element={<SobDemanda><Creditos /></SobDemanda>} />
 
         {/* Teste vocacional: apresentação pública, perguntas e resultado exigem login */}
         <Route path={ROTAS.testeVocacional} element={<TesteVocacional />} />
