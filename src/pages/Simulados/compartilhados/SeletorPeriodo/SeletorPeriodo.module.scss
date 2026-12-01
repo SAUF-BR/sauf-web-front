@@ -19,6 +19,10 @@
   border: none;
   cursor: pointer;
 
+  @media (max-width: #{$breakpoint-sm - 1px}) {
+    padding: $spacing-sm;
+  }
+
   &:hover {
     color: $color-blue-primary;
   }

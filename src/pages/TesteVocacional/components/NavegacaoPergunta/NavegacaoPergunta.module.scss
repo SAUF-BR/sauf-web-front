@@ -6,6 +6,10 @@
   align-items: center;
   justify-content: space-between;
   gap: $spacing-md;
+
+  @media (max-width: #{$breakpoint-sm - 1px}) {
+    flex-wrap: wrap;
+  }
   padding-top: $spacing-lg;
   border-top: 1px solid $color-border-light;
 }
@@ -14,6 +18,10 @@
   display: flex;
   align-items: center;
   gap: $spacing-lg;
+
+  @media (max-width: #{$breakpoint-sm - 1px}) {
+    margin-left: auto;
+  }
 }
 
 .pular {

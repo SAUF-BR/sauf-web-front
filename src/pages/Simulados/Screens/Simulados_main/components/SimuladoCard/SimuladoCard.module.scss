@@ -118,6 +118,11 @@
   display: flex;
   align-items: center;
   gap: $spacing-xl;
+
+  @media (max-width: #{$breakpoint-sm - 1px}) {
+    flex-wrap: wrap;
+    gap: $spacing-md;
+  }
 }
 
 .statsNumbers {
